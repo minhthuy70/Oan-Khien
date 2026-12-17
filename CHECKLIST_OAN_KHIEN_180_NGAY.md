@@ -1,6 +1,8 @@
 # LỘ TRÌNH 180 NGÀY HOÀN THIỆN GAME KINH DỊ "OÁN KHIÊN" (UNREAL ENGINE 5)
 
-> **Mục tiêu:** Hoàn thành một tựa game kinh dị góc nhìn thứ nhất hoàn chỉnh (thời lượng chơi ~90–120 phút, đóng gói thành file `.exe` chơi độc lập), lấy bối cảnh hư cấu miền quê Nam Bộ thập niên 1990 và truyền thuyết dân gian về Thần Rắn, kết hợp **Điều tra phá án + Quy tắc tâm linh + Nghi lễ trừ tà + Đa kết thúc**.
+> **Mục tiêu:** Hoàn thành một tựa game kinh dị góc nhìn thứ nhất hoàn chỉnh (thời lượng chơi ~90–120 phút, đóng gói thành file `.exe` chơi độc lập), lấy bối cảnh hư cấu vùng quê đất đỏ Đông Nam Bộ (cảm hứng không gian Tây Ninh — nhà cấp 4 bị phong tỏa sau bi kịch gia đình do gia chủ phát điên vì lời nguyền Thần Rắn, xung quanh là rẫy vắng và miếu cổ), kết hợp **Điều tra phá án + Quy tắc tâm linh + Nghi lễ trừ tà + Đa kết thúc**.
+>
+> **Nguyên tắc an toàn nội dung:** Toàn bộ tên nhân vật, địa danh và chi tiết vụ việc đều **hư cấu 100%** (tuyệt đối không dùng tên người thật/địa danh vụ án có thật ngoài đời, và không đưa cảnh bạo lực trực tiếp liên quan đến trẻ nhỏ để đảm bảo nhân văn cũng như đủ chuẩn kiểm duyệt phát hành trên Steam/Epic).
 >
 > **Thời gian ước tính:** **180 ngày (~6 tháng)** nếu làm đều đặn **2.5 – 3.5 tiếng/ngày** (nếu chỉ làm 1–2 tiếng/ngày thì tương ứng khoảng 9–12 tháng).
 >
@@ -19,12 +21,12 @@
 
 ## GIAI ĐOẠN 1: THIẾT KẾ CỐT TRUYỆN & THIẾT LẬP CÔNG CỤ (NGÀY 1 – NGÀY 15)
 
-- [ ] **Ngày 1:** Chốt ý tưởng cốt lõi (Logline 3 câu), tên nhân vật chính, lý do quay lại xóm rạch cổ và nguồn gốc hư cấu của lời nguyền Thần Rắn (tránh trùng lặp với sự kiện có thật ngoài đời).
+- [ ] **Ngày 1:** Chốt ý tưởng cốt lõi (Logline 3 câu), tên nhân vật chính (ví dụ: người thân/điều tra viên vào căn nhà bị niêm phong), nguyên nhân người gia chủ năm đó phát điên và nguồn gốc hư cấu của lời nguyền Thần Rắn (đổi tên tuổi & địa danh hoàn toàn).
 - [ ] **Ngày 2:** Viết tóm tắt cốt truyện trọn vẹn 3 Chương (Mở đầu — Cao trào — 3 Kết thúc phân nhánh: *Siêu độ*, *Trấn yểm*, *Bị nuốt chửng*).
 - [ ] **Ngày 3:** Thiết kế danh sách **8 Quy tắc Tâm linh (Rule Horror)** xuyên suốt game (cách người chơi biết luật, dấu hiệu báo trước và hình phạt khi phạm luật).
 - [ ] **Ngày 4:** Thiết kế hệ thống **Điều tra & Bảng Manh mối** (liệt kê 12–15 tài liệu, ảnh chụp, băng ghi âm và cách ghép nối để tìm ra sự thật).
 - [ ] **Ngày 5:** Thiết kế hệ thống **Nghi lễ Trừ tà & Vật phẩm** (nhang trầm, muối hột, tro bếp, gương bát quái, bùa cổ, máy ảnh/đèn dầu và công dụng của từng món).
-- [ ] **Ngày 6:** Phác thảo sơ đồ bản đồ 2D (trên giấy hoặc Miro/Figma) cho 3 khu vực: *Nhà cổ bên rạch*, *Xóm vắng & Vườn hoang*, *Miếu Thần Rắn & Hầm bí mật*.
+- [ ] **Ngày 6:** Phác thảo sơ đồ bản đồ 2D (trên giấy hoặc Miro/Figma) cho 3 khu vực: *Căn nhà cấp 4 bị niêm phong (sân trước, phòng khách, phòng sau xảy ra thảm kịch)*, *Đường đất đỏ & Rẫy cao su/vườn tạp ban đêm*, *Miếu Thần Rắn & Hầm bí mật*.
 - [ ] **Ngày 7:** Dọn dẹp ổ `D:\` (đảm bảo trống ~100GB+), cài đặt **Epic Games Launcher** vào `D:\EpicGames`.
 - [ ] **Ngày 8:** Tải và cài **Unreal Engine 5.4 hoặc 5.5** vào `D:\UE_5` (bỏ chọn Android, iOS, Linux để tiết kiệm ~30GB, chỉ giữ Windows & Starter Content).
 - [ ] **Ngày 9:** Chuyển thư mục cache `DerivedDataCache` của UE5 sang ổ `D:\`, tạo project mẫu **First Person (Blueprint)** tên `OanKhien` trong `D:\DUANCANHAN\Oan-Khien\UEProject`.
@@ -73,7 +75,7 @@
 - [ ] **Ngày 38:** Làm **Chỉ số Ám Ảnh / Tâm Lý (Sanity / Oán Khí)**: tăng lên khi phạm luật hoặc ở trong bóng tối lâu, gây ảo giác nhẹ ở rìa màn hình.
 - [ ] **Ngày 39:** Làm **Hệ thống Nghi lễ Trừ tà (Ritual System)**: tương tác đúng trình tự (rải muối -> thắp nhang -> đốt bùa/chiếu gương) khi thực thể xuất hiện để đẩy lùi hoặc phong ấn.
 - [ ] **Ngày 40:** Làm **Hệ thống Lưu & Tải Game (`SaveGame`)**: tự lưu tại điểm thắp hương (Checkpoint) và lưu lại vật phẩm, cửa đã mở, manh mối đã tìm.
-- [ ] **Ngày 41:** Thiết kế bộ **UI/UX phong cách thập niên 90** (chữ viết tay/máy đánh chữ, màu giấy ố vàng, hiệu ứng chuyển cảnh mượt).
+- [ ] **Ngày 41:** Thiết kế bộ **UI/UX phong cách hồ sơ điều tra & giấy ố cũ** (chữ viết tay/máy đánh chữ, màu giấy biên bản/hồ sơ cũ, hiệu ứng chuyển cảnh mượt).
 - [ ] **Ngày 42:** Làm **Hệ thống Nhiệm vụ / Sổ tay (Journal UI)** ghi lại mục tiêu hiện tại để người chơi không bị lạc đường.
 - [ ] **Ngày 43:** Làm **Hệ thống Lựa chọn (Choices Tracker)** lưu lại các quyết định quan trọng dẫn đến 3 kết cục.
 - [ ] **Ngày 44:** Dọn dẹp, đặt tên chuẩn cho toàn bộ Blueprint và thư mục (`Blueprints/`, `UI/`, `Data/`).
@@ -85,23 +87,23 @@
 
 ## GIAI ĐOẠN 3: THIẾT KẾ MÀN CHƠI & NHỊP ĐỘ KINH DỊ (NGÀY 46 – NGÀY 75)
 
-### Tuần 7–8: Blockout (Dựng thô) Khu vực 1 — Ngôi nhà cổ bên rạch
-- [ ] **Ngày 46:** Dựng kích thước chuẩn tỷ lệ người thật (tường cao ~2.8–3m, cửa rộng ~1m) cho sân trước và hiên nhà cổ.
-- [ ] **Ngày 47:** Dựng thô phòng khách, gian thờ gia tiên ở chính giữa và các lối rẽ sang hai chái nhà.
-- [ ] **Ngày 48:** Dựng thô buồng ngủ cũ, gian bếp củi tối và cầu thang/gác xép chứa đồ cũ.
-- [ ] **Ngày 49:** Dựng thô khu vệ sinh / giếng nước phía sau nhà và cửa hậu khóa xích dẫn ra vườn.
-- [ ] **Ngày 50:** Đặt toàn bộ cửa tương tác, tủ nấp, vị trí manh mối và câu đố của Khu vực 1.
-- [ ] **Ngày 51:** Cài đặt kịch bản sự kiện Khu vực 1 (tiếng gõ cửa lúc nửa đêm, đèn thờ tự tắt, bóng người lướt qua hành lang).
-- [ ] **Ngày 52:** Cài đặt **Quy tắc Tâm linh Khu vực 1** (ví dụ: quy tắc bàn thờ & quy tắc tiếng gõ cửa).
+### Tuần 7–8: Blockout (Dựng thô) Khu vực 1 — Căn nhà cấp 4 bị niêm phong
+- [ ] **Ngày 46:** Dựng kích thước chuẩn tỷ lệ người thật (tường cao ~2.8–3m, cửa rộng ~1m) cho cổng rào, sân đất đỏ trước nhà và hiên nhà cấp 4 vùng Đông Nam Bộ.
+- [ ] **Ngày 47:** Dựng thô phòng khách, gian thờ chính giữa, dây niêm phong hiện trường và lối hành lang dẫn xuống phía sau nhà.
+- [ ] **Ngày 48:** Dựng thô gian bếp cũ, phòng ngủ của hai vợ chồng và căn phòng phía sau (nơi khởi phát cơn cuồng loạn trong câu chuyện).
+- [ ] **Ngày 49:** Dựng thô khu nhà tắm/sân nước phía sau (chiếc thau nhựa đỏ/đồ vật hiện trường đóng vai trò manh mối tâm lý, không lạm dụng máu me phản cảm) và cửa hậu khóa xích dẫn ra rẫy.
+- [ ] **Ngày 50:** Đặt toàn bộ cửa tương tác, tủ nấp, vị trí manh mối (giấy khám tâm thần, biên bản lời khai nhân chứng) và câu đố của Khu vực 1.
+- [ ] **Ngày 51:** Cài đặt kịch bản sự kiện Khu vực 1 (tiếng gõ cửa sau lưng, đèn tuýp chập chờn, tiếng la thất thanh vọng lại từ ký ức căn phòng phía sau).
+- [ ] **Ngày 52:** Cài đặt **Quy tắc Tâm linh Khu vực 1** (ví dụ: quy tắc không bật đèn khi nghe tiếng trườn trên trần tôn, quy tắc không chạm vào vật phẩm cấm trên nền sân sau).
 - [ ] **Ngày 53:** Playtest trọn vẹn Khu vực 1 từ đầu đến khi mở được cửa hậu (thời lượng ~25–30 phút), chỉnh lại khoảng cách đi lại cho không bị chán.
 
-### Tuần 9: Blockout Khu vực 2 — Xóm rạch vắng & Vườn hoang ban đêm
-- [ ] **Ngày 54:** Tạo địa hình (Landscape) khu vườn rậm, bờ rạch bùn lầy và con đường đất dẫn ra xóm.
-- [ ] **Ngày 55:** Dựng thô 2 căn nhà hàng xóm bỏ hoang (một nhà thầy cúng cũ, một nhà kho chứa nông cụ).
-- [ ] **Ngày 56:** Thiết kế bố cục mê cung nhẹ trong vườn chuối/bụi tre tối (đặt điểm mốc ánh sáng để người chơi định hướng).
-- [ ] **Ngày 57:** Đặt các manh mối lịch sử (hồ sơ bệnh án/nhật ký hàng xóm, băng ghi âm EVP tại bờ rạch) và điểm dùng đèn UV.
-- [ ] **Ngày 58:** Cài đặt **Quy tắc Tâm linh Khu vực 2** (quy tắc xác rắn lột và quy tắc tiếng gọi tên trong đêm).
-- [ ] **Ngày 59:** Thiết kế màn chạm trán & lén lút đầu tiên qua khu vườn tối để lấy chìa khóa cổng miếu.
+### Tuần 9: Blockout Khu vực 2 — Đường đất đỏ, Xóm vắng & Rẫy cao su ban đêm
+- [ ] **Ngày 54:** Tạo địa hình (Landscape) vùng đất đỏ Đông Nam Bộ: sân vườn tạp, đường đất đỏ lầy lội sau mưa và triền rẫy cao su/mía tối mịt.
+- [ ] **Ngày 55:** Dựng thô 2 căn nhà hàng xóm xung quanh (nhà cha mẹ ruột của gia chủ từng chạy sang can ngăn và một căn chòi rẫy của thầy cúng địa phương).
+- [ ] **Ngày 56:** Thiết kế bố cục mê cung nhẹ trong rẫy cao su / bụi rậm ban đêm (đặt điểm mốc ánh sáng đèn dầu/biển báo nhỏ để người chơi định hướng).
+- [ ] **Ngày 57:** Đặt các manh mối lịch sử (băng ghi âm lời kể hàng xóm trưa hôm đó, hồ sơ y tế, dấu vết rắn bò trên đất đỏ) và điểm dùng đèn UV.
+- [ ] **Ngày 58:** Cài đặt **Quy tắc Tâm linh Khu vực 2** (quy tắc xác rắn lột chắn lối đi và quy tắc tiếng gọi tên giữa rẫy đêm).
+- [ ] **Ngày 59:** Thiết kế màn chạm trán & lén lút đầu tiên băng qua rẫy tối để lấy chìa khóa cổng miếu.
 - [ ] **Ngày 60:** Playtest nối tiếp từ Khu vực 1 sang Khu vực 2, kiểm tra nhịp độ căng – giãn (có đoạn nghỉ ngơi suy luận xen kẽ đoạn thót tim).
 
 ### Tuần 10–11: Blockout Khu vực 3 — Miếu Thần Rắn, Hầm bí mật & Các kết thúc
@@ -130,19 +132,19 @@
 ### Tuần 11–12: Đạo cụ thuần Việt bằng Blender & Kho tài nguyên Fab
 - [ ] **Ngày 76:** Lập tài khoản **Fab** (tích hợp Megascans miễn phí của Epic), tải bộ vật liệu nền: tường vôi bong tróc, gỗ cũ, gạch bông, đất ẩm, rêu.
 - [ ] **Ngày 77:** Tạo bộ công cụ làm **Decal** (vết nứt tường, vết nước thấm, rêu mốc góc tường, chữ viết nguệch ngoạc, vết trườn) để làm cũ mọi bề mặt.
-- [ ] **Ngày 78:** Trong Blender: Dựng bộ **Cửa gỗ lá sách & Cửa xếp sắt Việt Nam** chuẩn tỷ lệ, UV unwrap gọn gàng.
-- [ ] **Ngày 79:** Trong Blender: Dựng **Bàn thờ gia tiên, bát hương, chân đèn, khung ảnh cũ** (đem sang UE5 gắn vật liệu gỗ sơn son thếp vàng cũ).
-- [ ] **Ngày 80:** Trong Blender: Dựng **Đồ sinh hoạt thập niên 90** (tủ gỗ kính mờ, phích nước Rạng Đông, quạt con cóc/quạt bàn cũ, đồng hồ quả lắc, lịch xé).
+- [ ] **Ngày 78:** Trong Blender: Dựng bộ **Cửa sắt hộp/cửa xếp, cửa gỗ và song cửa sổ nhà cấp 4 Việt Nam** chuẩn tỷ lệ, UV unwrap gọn gàng.
+- [ ] **Ngày 79:** Trong Blender: Dựng **Bàn thờ gia tiên, bát hương, chân đèn, khung ảnh cũ, dây niêm phong hiện trường** (đem sang UE5 gắn vật liệu chân thực).
+- [ ] **Ngày 80:** Trong Blender: Dựng **Đồ sinh hoạt vùng quê Đông Nam Bộ** (tủ gỗ/nhôm kính, phích nước, quạt bàn cũ, thau nhựa đỏ, võng dù, lịch treo tường).
 - [ ] **Ngày 81:** Trong Blender: Dựng **Đạo cụ nghi lễ & Thần Rắn** (tượng rắn đá cổ rêu phong, lọ bùa, mâm cúng, đèn dầu, gương bát quái).
-- [ ] **Ngày 82:** Tạo bộ **Texture 2D chữ Việt cũ** (tờ báo năm 199x, giấy nợ, bùa chú, áp phích tuyên truyền cũ, bìa sổ tay) bằng công cụ chỉnh ảnh/AI và đưa vào UE5.
+- [ ] **Ngày 82:** Tạo bộ **Texture 2D chữ Việt** (biên bản hiện trường, giấy xét nghiệm/hồ sơ tâm thần, tờ báo địa phương, bùa chú, bìa sổ tay) bằng công cụ chỉnh ảnh/AI và đưa vào UE5.
 
 ### Tuần 13–14: Trang trí Môi trường (Set Dressing) đạt độ chân thực cao
-- [ ] **Ngày 83:** Thay thế toàn bộ kiến trúc Khu vực 1 bằng tường/nền/mái ngói thật; thêm phào chỉ, dây điện nổi, ổ cắm cũ đúng nhà Việt Nam.
-- [ ] **Ngày 84:** Set dressing chi tiết Khu vực 1: rải bụi, mạng nhện, chén bát dở, đồ đạc bừa bộn có chủ đích kể chuyện (Environmental Storytelling).
-- [ ] **Ngày 85:** Hoàn thiện Khu vực 1 với Decal ẩm mốc và kiểm tra góc nhìn ở khoảng cách sát tường xem texture có bị mờ không.
-- [ ] **Ngày 86:** Thay thế địa hình & thảm thực vật Khu vực 2 bằng cây cối nhiệt đới/chuối/tre/cỏ dại từ Fab (dùng Foliage Tool tối ưu cho 6GB VRAM).
-- [ ] **Ngày 87:** Trang trí 2 căn nhà bỏ hoang và bờ rạch Khu vực 2 (thuyền gỗ mục, cầu khỉ/cầu ván, cọc tre, đèn lồng rách).
-- [ ] **Ngày 88:** Tạo mặt nước bờ rạch có phản chiếu ánh trăng và gợn sóng nhẹ bằng Water Shader tối ưu.
+- [ ] **Ngày 83:** Thay thế toàn bộ kiến trúc Khu vực 1 bằng tường sơn cũ bong tróc/gạch men/mái tôn & trần la-phông thật; thêm dây điện nổi, ổ cắm, công tắc đúng nhà cấp 4 Việt Nam.
+- [ ] **Ngày 84:** Set dressing chi tiết Khu vực 1: rải bụi, mạng nhện, đồ đạc xáo trộn sau cơn cuồng loạn có chủ đích kể chuyện (Environmental Storytelling).
+- [ ] **Ngày 85:** Hoàn thiện Khu vực 1 với Decal ẩm mốc/vết trầy xước và kiểm tra góc nhìn ở khoảng cách sát tường xem texture có bị mờ không.
+- [ ] **Ngày 86:** Thay thế địa hình & thảm thực vật Khu vực 2 bằng đất đỏ bazan, hàng cây cao su thẳng tắp, cỏ dại từ Fab (dùng Foliage Tool tối ưu cho 6GB VRAM).
+- [ ] **Ngày 87:** Trang trí 2 căn nhà hàng xóm & chòi rẫy Khu vực 2 (xe máy cũ/xe đạp gỉ, lu nước mưa, sạp gỗ, đèn pin hỏng).
+- [ ] **Ngày 88:** Tạo các vũng nước mưa trên đường đất đỏ có phản chiếu ánh trăng và gợn sóng nhẹ bằng Water/Puddle Shader tối ưu.
 - [ ] **Ngày 89:** Thay thế kiến trúc Khu vực 3 (Miếu Thần Rắn): mái cong rêu phong, cột đá khắc hoa văn rắn, rễ cây si quấn quanh miếu.
 - [ ] **Ngày 90:** Trang trí Không gian Hầm ngầm / Ảo giác Khu vực 3 (ánh sáng đỏ/xanh ma mị, xác rắn lột vương vãi, kết cấu siêu thực).
 
@@ -164,7 +166,7 @@
 - [ ] **Ngày 105:** Bổ sung chi tiết nhỏ tăng độ thật: bóng nhân vật đổ lên tường khi rọi đèn, hơi thở mờ, đồng hồ treo tường tích tắc thật.
 - [ ] **Ngày 106–115:** Dành 10 ngày rà soát toàn bộ mỹ thuật 3 khu vực, sửa các góc trống trải, đánh bóng ánh sáng từng hành lang để mọi bức ảnh chụp màn hình (Screenshot) đều đẹp ngang hoặc hơn *Tai Ương*.
 
-> **Quality Gate Giai đoạn 4:** Toàn bộ 3 khu vực hoàn chỉnh về mặt hình ảnh 3D, ánh sáng Lumen chân thực, đậm chất Việt Nam thập niên 90, chạy ổn định ≥ 60 FPS trên RTX 4050.
+> **Quality Gate Giai đoạn 4:** Toàn bộ 3 khu vực hoàn chỉnh về mặt hình ảnh 3D, ánh sáng Lumen chân thực, đậm chất vùng quê đất đỏ Đông Nam Bộ và nhà cấp 4 Việt Nam, chạy ổn định ≥ 60 FPS trên RTX 4050.
 
 ---
 
@@ -179,7 +181,7 @@
 - [ ] **Ngày 122:** Kết nối **Hệ thống Quy tắc Tâm linh với AI**: nếu người chơi phạm luật (ví dụ bước qua xác rắn hoặc nhìn tượng), thực thể lập tức dịch chuyển gần lại hoặc khóa cửa phòng.
 - [ ] **Ngày 123:** Làm cơ chế **Phản công / Đẩy lùi tạm thời**: rọi đèn/gương bát quái hoặc ném muối hột làm thực thể chững lại 3–5 giây để chạy thoát.
 - [ ] **Ngày 124:** Làm hoạt ảnh **Bị bắt (Death / Jumpscare Animation)** kết hợp âm thanh bùng nổ và chuyển sang màn hình thông báo nguyên nhân chết (kèm gợi ý luật bị phạm nếu chết do phạm luật).
-- [ ] **Ngày 125:** Thiết kế kịch bản **Màn Rượt Đuổi Cao Trào** cuối Chương 2 (chạy xuyên vườn tối và cầu ván giữa trời mưa bão về miếu).
+- [ ] **Ngày 125:** Thiết kế kịch bản **Màn Rượt Đuổi Cao Trào** cuối Chương 2 (chạy xuyên rẫy cao su tối mịt và đường đất đỏ trơn trượt giữa trời mưa bão về miếu).
 - [ ] **Ngày 126:** Lập trình **Trận Đấu Trí Nghi Lễ Cuối Game** tại Miếu Thần Rắn (vừa né đòn/cảnh giác thực thể, vừa hoàn thành 4 bước nghi lễ đúng thứ tự).
 - [ ] **Ngày 127–130:** Làm hoạt ảnh & Cutscene hoàn chỉnh cho **3 Kết thúc phân nhánh** (tùy vào việc bạn giải oan được bằng Evidence Board hay chỉ cưỡng ép trấn yểm).
 - [ ] **Ngày 131–135:** Cân bằng độ khó AI (Test liên tục xem AI có quá khôn gây ức chế hay quá ngu dễ qua không; đảm bảo luôn có đường sống nếu quan sát kỹ).
