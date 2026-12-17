@@ -19,6 +19,8 @@
 
 ## KHU VỰC 1: CĂN NHÀ CẤP 4 BỊ NIÊM PHONG *(Chương 1 — Diện tích ~12m × 24m)*
 
+![Sơ đồ bản đồ 2D Khu vực 1 - Căn nhà cấp 4 bị niêm phong](maps/map_01_nha_cap_4.png)
+
 ```text
          [Cổng Rào Rỉ Sét]  <-- Bắt đầu Game (Prologue)
                  |  [C01: Tờ niêm phong]
@@ -66,6 +68,8 @@
 
 ## KHU VỰC 2: ĐƯỜNG ĐẤT ĐỎ, XÓM VẮNG & RẪY CAO SU *(Chương 2 — Diện tích ~80m × 110m)*
 
+![Sơ đồ bản đồ 2D Khu vực 2 - Đường đất đỏ và rẫy cao su](maps/map_02_duong_dat_do_ray_cao_su.png)
+
 ```text
     [TỪ CỬA HẬU KHU 1]
             |
@@ -105,6 +109,8 @@
 ---
 
 ## KHU VỰC 3: MIẾU THẦN RẮN & HẦM KÝ ỨC *(Chương 3 — Diện tích ~30m × 35m + Tầng Hầm)*
+
+![Sơ đồ bản đồ 2D Khu vực 3 - Miếu Thần Rắn và Hầm Ký Ức](maps/map_03_mieu_than_ran_ham_ky_uc.png)
 
 ```text
                     [TỪ CỔNG ĐÁ KHU 2]
