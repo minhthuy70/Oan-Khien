@@ -21,7 +21,7 @@
 
 ## GIAI ĐOẠN 1: THIẾT KẾ CỐT TRUYỆN & THIẾT LẬP CÔNG CỤ (NGÀY 1 – NGÀY 15)
 
-- [ ] **Ngày 1:** Chốt ý tưởng cốt lõi (Logline 3 câu), tên nhân vật chính (ví dụ: người thân/điều tra viên vào căn nhà bị niêm phong), nguyên nhân người gia chủ năm đó phát điên và nguồn gốc hư cấu của lời nguyền Thần Rắn (đổi tên tuổi & địa danh hoàn toàn).
+- [x] **Ngày 1:** Chốt ý tưởng cốt lõi (Logline 3 câu), tên nhân vật chính (ví dụ: người thân/điều tra viên vào căn nhà bị niêm phong), nguyên nhân người gia chủ năm đó phát điên và nguồn gốc hư cấu của lời nguyền Thần Rắn (đổi tên tuổi & địa danh hoàn toàn).
 - [ ] **Ngày 2:** Viết tóm tắt cốt truyện trọn vẹn 3 Chương (Mở đầu — Cao trào — 3 Kết thúc phân nhánh: *Siêu độ*, *Trấn yểm*, *Bị nuốt chửng*).
 - [ ] **Ngày 3:** Thiết kế danh sách **8 Quy tắc Tâm linh (Rule Horror)** xuyên suốt game (cách người chơi biết luật, dấu hiệu báo trước và hình phạt khi phạm luật).
 - [ ] **Ngày 4:** Thiết kế hệ thống **Điều tra & Bảng Manh mối** (liệt kê 12–15 tài liệu, ảnh chụp, băng ghi âm và cách ghép nối để tìm ra sự thật).
