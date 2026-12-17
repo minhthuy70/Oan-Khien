@@ -26,8 +26,8 @@
 3. **Sân nước & Chiếc thau nhựa đỏ:** Tại góc sân nước tối, một chiếc **thau nhựa đỏ** nằm úp ngược trên nền gạch ẩm (đóng vai trò điểm nhấn tâm lý rùng rợn, tuyệt đối không miêu tả hình ảnh bạo lực phản cảm). Khi dùng **Đèn UV** soi lên mặt đáy thau và tường phòng sau, lộ ra các **ký hiệu bùa ngải vẽ bằng phấn** và dấu vết chất lỏng lạ.
 4. **Quy tắc Tâm linh Chương 1:** Người chơi tìm thấy mẩu ghi chú dán trên cửa bếp cảnh báo: *khi nghe tiếng trườn trên trần la-phông tôn thì phải tắt đèn pin ngay*, và *không được bước qua đường phấn trắng trước căn phòng phía sau*.
 
-### 3. Cao trào kết Chương 1
-- Tại căn phòng phía sau, máy ghi âm **EVP** thu được tiếng la thất thanh vọng lại từ quá khứ xen lẫn giọng nói thì thầm quen thuộc.
+### 3. Cao trào kết Chương 1 & Tái hiện Ký ức 1
+- Tại căn phòng phía sau, máy ghi âm **EVP** thu được tiếng la thất thanh vọng lại từ quá khứ xen lẫn giọng nói thì thầm quen thuộc, kích hoạt **Phân đoạn Tái hiện Ký ức 1** (xem mục 4 bên dưới).
 - Khi lấy được **chìa khóa cửa hậu** giấu trong tủ thờ cũ, **Thực thể đầu tiên** (bóng người vặn vẹo mang âm thanh trườn của rắn) xuất hiện từ hành lang tối, buộc người chơi phải thực hành **ẩn nấp trong tủ gỗ & nín thở**, sau đó mở khóa cửa hậu chạy ra ngoài màn mưa đất đỏ.
 
 ---
@@ -45,7 +45,7 @@
    - Trong nhật ký của Quốc Thành giấu dưới gầm giường, Thành viết: *"Tao chỉ phá có một góc tường miếu cũ để mở đường xe máy... Nhưng mấy lá bùa trong phòng sau không phải của tao. Chỉ có người có chìa khóa dự phòng của nhà này mới ra vào tự nhiên như vậy..."* → **Sự nghi ngờ bắt đầu chĩa vào người thân cận nhất.**
 2. **Rẫy cao su & Chòi của Lão Tư Bùa:**
    - Người chơi phải vượt qua khu rẫy tối mịt với **Quy tắc Tâm linh Chương 2**: *không bước qua xác rắn lột chắn ngang đường đất*, *nghe tiếng gọi tên từ sau lưng giữa hàng cao su thì tuyệt đối không quay đầu lại*.
-   - Trong chòi rẫy nồng mùi thảo dược và nhang trầm, người chơi tìm thấy cuốn sổ ghi chép của Lão Tư Bùa: có ghi giao dịch bán *"hỗn hợp thảo dược gây ảo giác + bùa kích tâm"* cho một vị khách trẻ tuổi ký tắt **M.K.** vào đúng 3 tuần trước thảm kịch, kèm dấu giày cỡ 41 dính đất đỏ.
+   - Trong chòi rẫy nồng mùi thảo dược và nhang trầm, người chơi tìm thấy cuốn sổ ghi chép của Lão Tư Bùa: có ghi giao dịch bán *"hỗn hợp thảo dược gây ảo giác + bùa kích tâm"* cho một vị khách trẻ tuổi ký tắt **M.K.** vào đúng 3 tuần trước thảm kịch, kèm dấu giày cỡ 41 dính đất đỏ. Khi chạm vào lọ thảo dược mẫu, **Phân đoạn Tái hiện Ký ức 2** được kích hoạt.
    - Lúc này **Minh Khang vẫn cố phủ nhận trong độc thoại**: *"M.K.? Không... trùng chữ cái thôi. Chắc là gã nào khác hại anh Thành!"*
 
 ### 3. Cao trào kết Chương 2 (Màn Rượt Đuổi)
@@ -60,7 +60,7 @@
 - **Khu vực:** Sân miếu rêu phong → Chính điện Miếu Thần Rắn → **Hầm ngầm / Không gian Ảo giác Tâm trí** (nơi các hành lang nhà cấp 4 tái hiện méo mó đan xen tượng đá và vảy rắn).
 - **Giải mã trên Bảng Manh Mối (Evidence Board):**
   - Dưới hầm ngầm, người chơi thu thập đủ các mảnh chứng cứ cuối: **ảnh chụp góc bị xé** (đúng là mặt Minh Khang đứng nhìn Hải Yến đầy ám ảnh), **lọ thảo dược giấu sau tủ bếp**, và **băng ghi âm EVP gốc** phát ra chính giọng nói thì thầm của Khang trưa hôm đó đang xúi giục, kích động nỗi sợ của Quốc Thành.
-  - Khi người chơi kéo dây nối các chứng cứ cuối cùng trên Bảng Manh Mối, **ký ức bị dồn nén của Minh Khang vỡ òa**:
+  - Khi người chơi kéo dây nối các chứng cứ cuối cùng trên Bảng Manh Mối, **rào cản tâm lý vỡ vụn**, kích hoạt **Phân đoạn Tái hiện Toàn cảnh Vụ án (Flashback 3)** và hé lộ toàn bộ sự thật bị dồn nén của Minh Khang:
     - Khang là con nuôi yêu thầm chị nuôi Hải Yến đến mức bệnh hoạn.
     - Lợi dụng việc Quốc Thành vô tình làm sập góc miếu, Khang đã mua thảo dược từ Lão Tư Bùa bỏ vào trà, tự tay bày xác rắn lột, vẽ bùa giả và đặt chiếc thau đỏ để đẩy Quốc Thành vào điên loạn.
     - Hắn tưởng chỉ khiến Quốc Thành mất kiểm soát để mình thế chỗ "che chở" cho chị, nhưng oán khí thật từ Miếu Thần Rắn cộng hưởng với thuốc độc đã biến trưa hôm ấy thành thảm kịch cướp đi chính Hải Yến.
@@ -79,3 +79,22 @@
 | **1. SIÊU ĐỘ** *(True / Good Ending)* | Thu thập & ghép đúng **100% chứng cứ thật** trên Evidence Board + Chọn **Thú nhận tội lỗi**, đặt kỷ vật Hải Yến lên án thờ và hoàn thành nghi lễ giải oan đúng trình tự. | Oán khí trong miếu dần lắng xuống, cơn mưa tạnh và ánh bình minh đầu ngày ló rạng trên rẫy cao su. Linh hồn Hải Yến hiện lên thoáng qua trong ánh sáng dịu — không oán trách, chỉ khẽ khép cửa quá khứ lại để được siêu thoát. Minh Khang bước ra khỏi Ấp Suối Đỏ với toàn bộ bằng chứng trong tay, đi thẳng tới trụ sở công an để tự thú và trả giá cho tội lỗi của mình. |
 | **2. TRẤN YỂM** *(Neutral / Bitter Ending)* | Chưa ghép đủ manh mối thật (hoặc cố tình chọn **Chối bỏ / Đổ hết tội cho Thần Rắn**), dùng bùa chú và gương bát quái **cưỡng ép phong ấn** thực thể xuống hầm miếu. | Bệ đá sập xuống khóa chặt lối hầm. Khang thở dốc chạy thoát khỏi Ấp Suối Đỏ khi trời sáng, tin rằng mọi chuyện đã chôn vùi vĩnh viễn. Nhưng vài ngày sau, khi đang soi gương rửa mặt ở phòng trọ thành phố, tiếng vảy rắn trườn lại vang lên ngay trên trần nhà và đồng tử trong gương hóa dọc như mắt rắn — *trốn chạy không thể xóa được Oán Khiên*. |
 | **3. BỊ NUỐT CHỬNG** *(Bad Ending)* | Phạm quá nhiều **Quy tắc Tâm linh** (Oán Khí đầy 100%), làm sai trình tự nghi lễ cuối hoặc bị thực thể bắt giữ trong màn đấu trí cuối cùng. | Ngọn đèn dầu vụt tắt, cánh cổng đá Miếu Thần Rắn đóng sập lại trong tiếng gầm trầm đục. Khi Khang mở mắt ra, hắn thấy mình lại đứng trước sân đất đỏ trưa nắng gắt của 3 năm trước, tiếng hét vang lên từ căn phòng phía sau lặp đi lặp lại vô tận — vĩnh viễn bị giam trong vòng lặp địa ngục của chính tội ác mình gây ra. |
+
+---
+
+## 4. CÁC PHÂN ĐOẠN TÁI HIỆN QUÁ TRÌNH VỤ ÁN (PLAYABLE FLASHBACKS)
+
+Thay vì chỉ đọc lại giấy tờ khô khan, game có **3 phân đoạn tái hiện trực tiếp quá trình vụ án** cho người chơi bước đi và chứng kiến lại từng bước sự việc. Mỗi lần bước vào hồi ức, không gian chuyển đột ngột từ **đêm mưa bão tối đen** sang **12 giờ trưa nắng gắt chói lòa, tiếng ve kêu râm ran ngột ngạt và viền màn hình méo nhẹ**:
+
+1. **Tái hiện 1 (Cuối Chương 1 — "Mầm mống hoang tưởng", ~2 phút):**
+   - *Kích hoạt:* Khi soi Đèn UV vào chiếc thau nhựa đỏ và thu băng EVP ở phòng sau.
+   - *Trải nghiệm:* Không gian sáng rực nắng trưa. Người chơi nhìn qua góc nhìn bóng mờ thấy **Quốc Thành** hoảng loạn khi phát hiện xác rắn lột và nét phấn bùa chú ngay trước phòng ngủ; thấp thoáng sau cánh cửa bếp có một **bóng người đứng lặng im** nhìn vào nhưng khuôn mặt bị ngược sáng che khuất (đánh lừa người chơi tưởng đó là ma hoặc thầy cúng).
+2. **Tái hiện 2 (Trong Chương 2 — "Đêm trước biến cố", ~3 phút):**
+   - *Kích hoạt:* Khi chạm vào lọ thảo dược ở chòi Lão Tư Bùa.
+   - *Trải nghiệm:* Người chơi trực tiếp bước đi theo vệt sáng trong căn bếp tối của 3 năm trước, chứng kiến cảnh một đôi tay (chưa lộ mặt) **lén đổ bột thảo dược vào ấm trà**, mang chiếc **thau nhựa đỏ** đặt vào góc sân nước rồi đứng sát khe cửa phòng ngủ thì thầm kích động nỗi sợ của Quốc Thành đang chập chờn mất ngủ.
+3. **Tái hiện 3 (Cao trào Chương 3 — "12 giờ trưa định mệnh", ~4–5 phút):**
+   - *Kích hoạt:* Ngay khi nối xong cặp manh mối cuối cùng trên **Bảng Manh Mối** tại Hầm Ký Ức.
+   - *Trải nghiệm:* Toàn bộ ký ức thật mở khóa — người chơi nhận ra **góc nhìn thứ nhất trong cả 2 lần trước chính là Minh Khang**:
+     - Bạn phải tự tay bước qua hành lang nắng gắt 12 giờ trưa 3 năm trước, nhìn thấy đôi tay của chính mình cầm lọ thuốc và chìa khóa dự phòng.
+     - Cơn cuồng loạn của Quốc Thành bùng phát vượt ngoài tầm kiểm soát của Khang: tiếng cãi vã, tiếng đồ đạc đổ vỡ, tiếng kêu cứu từ căn phòng phía sau.
+     - **Cách thể hiện cao trào (nghệ thuật & an toàn kiểm duyệt):** Thay vì phô bày máu me trực diện, game sử dụng **bóng đổ phóng đại lên vách tường** dưới ánh nắng trưa chói chang kết hợp âm thanh dồn dập — bóng Quốc Thành kích động mất kiểm soát, bóng cha mẹ ruột lao vào can ngăn rồi gục xuống ngoài hiên, cùng tiếng Khang sững sờ đánh rơi lọ thuốc ngay cạnh chiếc **thau nhựa đỏ** ở sân nước trước khi hoảng loạn bỏ chạy và tự khóa chặt ký ức suốt 3 năm.
