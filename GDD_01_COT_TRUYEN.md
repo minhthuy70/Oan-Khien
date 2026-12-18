@@ -64,3 +64,24 @@ Câu chuyện của *Oán Khiên* kết hợp **2 tầng sự thật** (tạo đ
 - **Nửa đầu game:** Người chơi nhập vai Khang đi thu thập chứng cứ để kết tội *"Quốc Thành + Thần Rắn"*.
 - **Nửa cuối game:** Khi dùng Đèn UV, Máy ghi âm EVP và ghép dây trên **Bảng Manh Mối**, các bằng chứng lại chỉ ra chữ viết tay, dấu giày và lọ thuốc độc đều thuộc về **Minh Khang**. Người chơi bàng hoàng nhận ra nhân vật mình đang điều khiển mới là kẻ khơi mào bi kịch.
 - **Cao trào:** Tại Miếu Thần Rắn, người chơi tự quyết định số phận của Khang thông qua cách thực hiện **Nghi lễ Trừ tà cuối cùng** (dẫn tới 3 kết thúc khác nhau).
+
+---
+
+## 6. MỐC THỜI GIAN THỐNG NHẤT (CANON TIMELINE)
+
+- **10 năm trước:** Gia đình Hải Yến nhận nuôi **Minh Khang** (lúc đó 11 tuổi).
+- **2 năm trước biến cố:** Hải Yến kết hôn với **Quốc Thành** và chuyển về căn nhà cấp 4 tại Ấp Suối Đỏ. Khang vẫn giữ chìa khóa dự phòng ra vào.
+- **5 tuần trước biến cố:** Quốc Thành vô tình làm sập một góc tường đá của **Miếu Thần Rắn** khi dọn rẫy cao su -> bắt đầu ngủ chập chờn, hay mơ thấy rắn.
+- **Ngày 12/4 (3 tuần trước biến cố):** Minh Khang (ký tắt **M.K.**) tìm tới chòi rẫy **Lão Tư Bùa** mua thảo dược gây hoang tưởng + bùa kích tâm, lén bỏ vào ấm trà và đặt xác rắn, vẽ bùa phấn, đặt chiếc **thau nhựa đỏ** ở sân nước.
+- **12h00 trưa ngày 3/5 (3 năm trước):** Biến cố bùng phát tại căn phòng phía sau nhà cấp 4; cha mẹ Quốc Thành chạy sang can ngăn bị thương; Khang hoảng loạn bỏ chạy và tự khóa ký ức.
+- **Hiện tại (Đêm mưa 3 năm sau):** Một đêm trước ngày khu đất giải tỏa, Minh Khang trở lại Ấp Suối Đỏ đối diện với sự thật và Oán Khiên.
+
+---
+
+## 7. ĐỊNH HƯỚNG NGHỆ THUẬT, ÁNH SÁNG & ÂM THANH (ART & AUDIO DIRECTION)
+
+- **Bảng màu chủ đạo:** Nâu đất đỏ bazan ẩm ướt + Xanh rêu tối mịt của rẫy cao su + Vàng ấm yếu ớt của đèn dầu/nhang đối lập Đỏ thẫm (chiếc thau nhựa đỏ & oán khí). Riêng các phân đoạn **Flashback** đổi đột ngột sang **nắng trưa 12 giờ chói lòa, ám vàng nóng bức**.
+- **3 Lớp Âm thanh đặc trưng (vượt chuẩn *Tai Ương*):**
+  1. *Hiện tại:* Tiếng mưa nặng hạt gõ lên mái tôn, tiếng dế đêm rẫy cao su, tiếng vảy rắn trườn sột soạt trên la-phông.
+  2. *Ký ức (Flashback):* Tiếng ve sầu trưa nắng râm ran ngột ngạt + tiếng đồng hồ quả lắc/tiếng thở dốc.
+  3. *Nhạc dân gian ma mị:* Đàn bầu kéo dây trầm, sáo trúc, mõ và chuông đồng xử lý Reverb sâu.

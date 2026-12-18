@@ -30,7 +30,7 @@
 - **Dấu hiệu báo trước:** Bụi phấn trắng phát sáng mờ khi soi Đèn UV; từ mép dưới chiếc **thau nhựa đỏ** hắt ra vệt sáng đỏ lờ mờ kèm tiếng tim đập nặng dần khi đứng sát (`< 1.5m`).
 - **Logic kiểm tra (UE5 Blueprint):**
   - `TriggerBox_ChalkLine`: Kiểm tra `bMainAltarIncenseLit == false` khi bước qua.
-  - `BP_RedBasin`: Bấm `E` lật thau khi chưa dùng Đèn UV soi trước hoặc chưa có Găng tay/Bùa hộ thân.
+  - `BP_RedBasin`: Bấm `E` lật thau khi chưa dùng Đèn UV soi trước hoặc chưa có Bùa cổ hộ thân.
 - **Hình phạt khi phạm luật:** **+30% Oán Khí**, cửa phòng sau tự động khóa trái trong 15 giây kèm ảo giác tiếng gõ và tiếng la thất thanh vọng lại từ bốn phía.
 
 ### Quy tắc 3: "Tiếng gõ cửa ba nhịp" *(Áp dụng: Chương 1 & Hầm Ký Ức Chương 3)*

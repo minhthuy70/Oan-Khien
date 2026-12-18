@@ -7,6 +7,8 @@
 
 ## 1. PHÂN LOẠI 3 NHÓM VẬT PHẨM & CÔNG DỤNG CHI TIẾT
 
+![Concept Art Bộ Vật phẩm và Pháp khí Oán Khiên](assets_concept/concept_01_vat_pham_oan_khien.jpg)
+
 ### Nhóm A — Công cụ cố định (Phím tắt nhanh `1` – `3`)
 
 | Phím | Tên vật phẩm | Công dụng chính | Giới hạn & Rủi ro |
@@ -28,13 +30,15 @@
 
 | Tên vật phẩm | Vị trí nhặt | Công dụng |
 | :--- | :--- | :--- |
-| **Gương Bát Quái** | Chòi rẫy Lão Tư Bùa *(Chương 2)* | • Giơ gương chiếu thẳng vào thực thể làm nó lùi lại **5 giây** (công cụ cứu mạng mạnh nhất trong màn rượt đuổi).<br>• **Đánh đổi:** Mỗi lần dùng tăng **+10% Oán Khí** (do phản chiếu năng lượng âm, liên kết Luật 6). Chỉ chịu được tối đa 3 lần chiếu trước khi nứt — cần giữ lại để dùng ở **Bước 3** Nghi lễ cuối *(nếu nứt thì chỉ còn hiệu lực yếu hơn, tăng độ khó trận cuối)*. |
-| **Kỷ vật của Hải Yến** *(Chiếc trâm cài tóc cũ)* | Ngăn bí mật tủ quần áo Hải Yến *(Chương 1)* | • Vật phẩm cốt truyện chứa ký ức trong sáng của chị nuôi.<br>• Bắt buộc phải đặt lên án thờ ở **Bước 4** Nghi lễ cuối cùng với `D06` để mở khóa Kết thúc **Siêu Độ**. |
+| **Gương Bát Quái** | Chòi rẫy Lão Tư Bùa *(Chương 2)* | • Giơ gương chiếu thẳng vào thực thể làm nó lùi lại **5 giây** (công cụ cứu mạng mạnh nhất trong màn rượt đuổi).<br>• **Đánh đổi:** Mỗi lần dùng tăng **+10% Oán Khí** (do phản chiếu năng lượng âm, liên kết Luật 6). Chỉ chịu được tối đa 3 lần chiếu trước khi nứt — **nếu bị nứt vẫn dùng được ở Bước 3 Nghi lễ cuối** nhưng không còn đẩy lùi được thực thể ở ngoài trận chiến, tăng độ khó trận cuối. |
+| **Kỷ vật của Hải Yến** *(Chiếc trâm cài tóc cũ)* | Ngăn bí mật tủ quần áo Hải Yến *(Chương 1 — hoặc bản ký ức ở Hầm Chương 3 nếu lỡ bỏ sót)* | • Vật phẩm cốt truyện chứa ký ức trong sáng của chị nuôi.<br>• Bắt buộc phải đặt lên án thờ ở **Bước 4** Nghi lễ cuối cùng với `D06` để mở khóa Kết thúc **Siêu Độ**. |
 | **Bộ Chìa khóa & Mảnh Ấn** | Rải rác Chương 1–3 | • Chìa khóa cửa hậu, 3 Mảnh ấn đá cổng Miếu Thần Rắn, Chìa khóa rương sắt Hầm Ký Ức. |
 
 ---
 
 ## 2. HỆ THỐNG NGHI LỄ TRỪ TÀ (`RITUAL SYSTEM`)
+
+![Concept Art Chính điện Miếu Thần Rắn khi làm Nghi lễ cuối](assets_concept/concept_02_nghi_le_mieu_than_ran.jpg)
 
 ### A. Các Nghi lễ Nhỏ (Dọc đường Chương 1 & 2)
 1. **Lễ Khai Ấn Phòng Sau (Chương 1):**
@@ -62,6 +66,10 @@ Trong lúc thực thể Thần Rắn / Quốc Thành tuần tra quanh 4 cây c�
      - **Nhánh 1 — Thú nhận & Giải oan** *(Chỉ mở khóa nếu đã giải mã `D06` trên Bảng Manh Mối + mang theo Kỷ vật Hải Yến)*: Đặt **Kỷ vật của Hải Yến** lên án thờ, thú nhận toàn bộ âm mưu năm xưa trước linh hồn chị và Thần Rắn → **Kết thúc 1: SIÊU ĐỘ**.
      - **Nhánh 2 — Chối bỏ & Cưỡng ép Phong ấn** *(Hoặc chưa giải mã được `D06`)*: Đọc chú phong ấn cưỡng bức ép thực thể xuống hầm miếu → **Kết thúc 2: TRẤN YỂM**.
      - **Thất bại Nghi lễ** *(Làm sai trình tự 2 lần, hết vật phẩm/bị bắt hoặc để `OanKhi == 100%`)* → **Kết thúc 3: BỊ NUỐT CHỬNG**.
+
+### C. Cơ chế Chống Kẹt Game (Anti-Softlock Guarantee)
+- **Không bao giờ thiếu nguyên liệu trận cuối:** Dù người chơi có xài hết Muối hột, Tro bếp, Nhang trầm hay Bùa cổ để tự vệ ở Chương 1–2, ngay tại góc Chính điện Miếu Thần Rắn có sẵn **1 Hòm đồ lễ cũ của thầy cúng trước** (chỉ mở được khi bắt đầu Chương 3) chứa đúng **1 bộ tối thiểu** (`1 Muối + 1 Tro + 1 Bó nhang + 1 Bùa`) để đảm bảo 100% luôn đủ đồ hoàn thành Nghi lễ cuối.
+- **Lợi thế của người chơi tiết kiệm:** Ai giữ được đồ dự phòng từ Chương 1–2 và giữ **Gương Bát Quái nguyên vẹn** sẽ có thêm nhiều lần đẩy lùi thực thể trong trận đấu trí cuối cùng.
 
 ---
 

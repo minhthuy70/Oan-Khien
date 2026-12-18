@@ -22,7 +22,7 @@
 
 ### 2. Diễn biến sự kiện & Điều tra
 1. **Phòng khách & Bàn thờ:** Đèn tuýp chập chờn rồi tắt phụt; trên bàn thờ có 2 nén nhang tàn cũ và bức ảnh gia đình bị xé mất một góc (chính là phần có mặt Khang, nhưng lúc này Khang tự nhủ *"chắc bị chuột cắn hoặc rách khi giằng co"*).
-2. **Phòng ngủ & Giấy tờ y tế:** Tìm thấy toa thuốc mất ngủ nặng của Quốc Thành và một mảnh giấy ghi nguệch ngoạc: *"Tiếng bò trên trần tôn suốt đêm... Đừng mở thau đỏ ở sân sau"*.
+2. **Phòng ngủ & Giấy tờ y tế:** Tìm thấy toa thuốc mất ngủ nặng của Quốc Thành (`C03`) và một mảnh giấy ghi nguệch ngoạc: *"Tiếng bò trên trần tôn suốt đêm... Đừng mở thau đỏ ở sân sau"*. Trong tủ quần áo có một **ngăn bí mật khóa 4 số** (mật mã chính là ngày sinh/kỷ niệm của Hải Yến ghi sau mặt sau bức ảnh `C02` — mở ra sẽ lấy được **Kỷ vật Hải Yến**; nếu người chơi bỏ sót ở Chương 1 thì bản sao ký ức của kỷ vật vẫn có thể tìm thấy dưới Hầm Ký Ức ở Chương 3 để tránh mất oan True Ending).
 3. **Sân nước & Chiếc thau nhựa đỏ:** Tại góc sân nước tối, một chiếc **thau nhựa đỏ** nằm úp ngược trên nền gạch ẩm (đóng vai trò điểm nhấn tâm lý rùng rợn, tuyệt đối không miêu tả hình ảnh bạo lực phản cảm). Khi dùng **Đèn UV** soi lên mặt đáy thau và tường phòng sau, lộ ra các **ký hiệu bùa ngải vẽ bằng phấn** và dấu vết chất lỏng lạ.
 4. **Quy tắc Tâm linh Chương 1:** Người chơi tìm thấy mẩu ghi chú dán trên cửa bếp cảnh báo: *khi nghe tiếng trườn trên trần la-phông tôn thì phải tắt đèn pin ngay*, và *không được bước qua đường phấn trắng trước căn phòng phía sau*.
 
