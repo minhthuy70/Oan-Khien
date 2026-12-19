@@ -27,7 +27,7 @@
 - [x] **Ngày 4:** Thiết kế hệ thống **Điều tra & Bảng Manh mối** (liệt kê 12–15 tài liệu, ảnh chụp, băng ghi âm và cách ghép nối để tìm ra sự thật).
 - [x] **Ngày 5:** Thiết kế hệ thống **Nghi lễ Trừ tà & Vật phẩm** (nhang trầm, muối hột, tro bếp, gương bát quái, bùa cổ, máy ảnh/đèn dầu và công dụng của từng món).
 - [x] **Ngày 6:** Phác thảo sơ đồ bản đồ 2D (trên giấy hoặc Miro/Figma) cho 3 khu vực: *Căn nhà cấp 4 bị niêm phong (sân trước, phòng khách, phòng sau xảy ra thảm kịch)*, *Đường đất đỏ & Rẫy cao su/vườn tạp ban đêm*, *Miếu Thần Rắn & Hầm bí mật*.
-- [ ] **Ngày 7:** Dọn dẹp ổ `D:\` (đảm bảo trống ~100GB+), cài đặt **Epic Games Launcher** vào `D:\EpicGames`.
+- [x] **Ngày 7:** Dọn dẹp ổ `D:\` (đảm bảo trống ~100GB+), cài đặt **Epic Games Launcher** vào `D:\EpicGames`.
 - [ ] **Ngày 8:** Tải và cài **Unreal Engine 5.4 hoặc 5.5** vào `D:\UE_5` (bỏ chọn Android, iOS, Linux để tiết kiệm ~30GB, chỉ giữ Windows & Starter Content).
 - [ ] **Ngày 9:** Chuyển thư mục cache `DerivedDataCache` của UE5 sang ổ `D:\`, tạo project mẫu **First Person (Blueprint)** tên `OanKhien` trong `D:\DUANCANHAN\Oan-Khien\UEProject`.
 - [ ] **Ngày 10:** Cài **Git** + tạo tài khoản lưu trữ backup (hoặc chuẩn bị ổ cứng/Google Drive backup định kỳ mỗi tuần để không bao giờ mất dự án).
