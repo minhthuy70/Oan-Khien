@@ -138,8 +138,27 @@ def build_cot_da_mieu():
     export_fbx([col], "SM_CotDaMieu.fbx")
 
 
+def build_mai_ton():
+    """Tam mai ton song nha cap 4 (rong 3.0m x dai 4.0m) cho Luat 1 tieng truon mai ton."""
+    reset_scene()
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=40, y_subdivisions=4, size=1.0, location=(0, 0, 0))
+    roof = bpy.context.active_object
+    roof.name = "SM_MaiTon"
+    roof.scale = (3.0, 4.0, 1.0)
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    # Create corrugated wave along X
+    for v in roof.data.vertices:
+        v.co.z = 0.025 * math.sin(v.co.x * 26.0)
+    bpy.context.view_layer.objects.active = roof
+    roof.select_set(True)
+    bpy.ops.object.shade_smooth()
+    smart_uv(roof)
+    export_fbx([roof], "SM_MaiTon.fbx")
+
+
 if __name__ == "__main__":
     build_tuong_co_cua()
     build_cua_so_song_sat()
     build_cot_da_mieu()
-    print("Hoan tat xuat FBX Kien truc!")
+    build_mai_ton()
+    print("Hoan tat xuat FBX Kien truc (Ban Nang Cap)!")

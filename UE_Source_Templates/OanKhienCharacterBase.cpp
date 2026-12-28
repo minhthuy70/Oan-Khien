@@ -1,0 +1,168 @@
+#include "OanKhienCharacterBase.h"
+#include "Camera/CameraComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Components/SpotLightComponent.h"
+#include "RuleManagerComponent.h"
+#include "InventoryComponent.h"
+#include "EvidenceBoardComponent.h"
+#include "RitualManagerComponent.h"
+#include "OanKhienInteractInterface.h"
+
+AOanKhienCharacterBase::AOanKhienCharacterBase()
+{
+	PrimaryActorTick.bCanEverTick = true;
+
+	FirstPersonCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera"));
+	FirstPersonCamera->SetupAttachment(GetRootComponent());
+	FirstPersonCamera->SetRelativeLocation(FVector(0.0f, 0.0f, 64.0f));
+	FirstPersonCamera->bUsePawnControlRotation = true;
+
+	LightLagArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("LightLagArm"));
+	LightLagArm->SetupAttachment(FirstPersonCamera);
+	LightLagArm->TargetArmLength = 0.0f;
+	LightLagArm->bEnableCameraRotationLag = true;
+	LightLagArm->CameraRotationLagSpeed = 12.0f;
+	LightLagArm->bDoCollisionTest = false;
+
+	HandLight = CreateDefaultSubobject<USpotLightComponent>(TEXT("HandLight"));
+	HandLight->SetupAttachment(LightLagArm);
+	HandLight->SetVisibility(false);
+	HandLight->SetOuterConeAngle(32.0f);
+	HandLight->SetAttenuationRadius(1400.0f);
+
+	RuleManager = CreateDefaultSubobject<URuleManagerComponent>(TEXT("RuleManager"));
+	Inventory = CreateDefaultSubobject<UInventoryComponent>(TEXT("Inventory"));
+	EvidenceBoard = CreateDefaultSubobject<UEvidenceBoardComponent>(TEXT("EvidenceBoard"));
+	RitualManager = CreateDefaultSubobject<URitualManagerComponent>(TEXT("RitualManager"));
+
+	if (UCharacterMovementComponent* Move = GetCharacterMovement())
+	{
+		Move->MaxWalkSpeed = WalkSpeed;
+		Move->MaxWalkSpeedCrouched = CrouchSpeed;
+		Move->NavAgentProps.bCanCrouch = true;
+	}
+}
+
+void AOanKhienCharacterBase::SetLightMode(ELightToolMode NewMode)
+{
+	if (NewMode != ELightToolMode::Off && BatteryPercent <= 0.0f)
+	{
+		LightMode = ELightToolMode::Off;
+		HandLight->SetVisibility(false);
+		return;
+	}
+
+	LightMode = NewMode;
+	switch (LightMode)
+	{
+	case ELightToolMode::Off:
+		HandLight->SetVisibility(false);
+		break;
+	case ELightToolMode::Flashlight:
+		HandLight->SetVisibility(true);
+		HandLight->SetLightColor(FLinearColor(0.95f, 0.92f, 0.85f));
+		HandLight->SetIntensity(4500.0f);
+		HandLight->SetOuterConeAngle(30.0f);
+		break;
+	case ELightToolMode::UVMode:
+		HandLight->SetVisibility(true);
+		HandLight->SetLightColor(FLinearColor(0.42f, 0.05f, 1.0f));
+		HandLight->SetIntensity(2600.0f);
+		HandLight->SetOuterConeAngle(24.0f);
+		break;
+	case ELightToolMode::OilLamp:
+		HandLight->SetVisibility(true);
+		HandLight->SetLightColor(FLinearColor(1.0f, 0.58f, 0.20f));
+		HandLight->SetIntensity(2200.0f);
+		HandLight->SetOuterConeAngle(70.0f);
+		break;
+	}
+}
+
+bool AOanKhienCharacterBase::TryTriggerCameraFlash()
+{
+	if (FlashCooldownRemaining > 0.0f || BatteryPercent < 10.0f)
+	{
+		return false;
+	}
+
+	BatteryPercent = FMath::Max(0.0f, BatteryPercent - 10.0f);
+	FlashCooldownRemaining = FlashCooldownSeconds;
+	return true;
+}
+
+AActor* AOanKhienCharacterBase::TraceInteractable(float ReachDistance) const
+{
+	if (!FirstPersonCamera || !GetWorld())
+	{
+		return nullptr;
+	}
+
+	const FVector Start = FirstPersonCamera->GetComponentLocation();
+	const FVector End = Start + FirstPersonCamera->GetForwardVector() * ReachDistance;
+	FHitResult Hit;
+	FCollisionQueryParams Params;
+	Params.AddIgnoredActor(this);
+
+	if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params))
+	{
+		if (AActor* HitActor = Hit.GetActor())
+		{
+			if (HitActor->GetClass()->ImplementsInterface(UOanKhienInteractInterface::StaticClass()))
+			{
+				return HitActor;
+			}
+		}
+	}
+	return nullptr;
+}
+
+void AOanKhienCharacterBase::SetSprinting(bool bWantSprint)
+{
+	bIsSprinting = bWantSprint && Stamina > 5.0f && !bIsCrouched && !bIsHiddenInCabinet;
+	if (UCharacterMovementComponent* Move = GetCharacterMovement())
+	{
+		Move->MaxWalkSpeed = bIsSprinting ? SprintSpeed : WalkSpeed;
+	}
+}
+
+void AOanKhienCharacterBase::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+	if (FlashCooldownRemaining > 0.0f)
+	{
+		FlashCooldownRemaining = FMath::Max(0.0f, FlashCooldownRemaining - DeltaTime);
+	}
+
+	// Cập nhật Stamina chạy nhanh
+	if (bIsSprinting && GetVelocity().Size2D() > 10.0f)
+	{
+		Stamina = FMath::Max(0.0f, Stamina - 18.0f * DeltaTime);
+		if (Stamina <= 0.0f)
+		{
+			SetSprinting(false);
+		}
+	}
+	else
+	{
+		Stamina = FMath::Min(100.0f, Stamina + 12.0f * DeltaTime);
+	}
+
+	// Pin đèn giảm nhẹ khi bật và chập chờn dưới 15%
+	if (LightMode != ELightToolMode::Off)
+	{
+		const float DrainRate = (LightMode == ELightToolMode::UVMode) ? 1.8f : 0.8f;
+		BatteryPercent = FMath::Max(0.0f, BatteryPercent - DrainRate * DeltaTime);
+		if (BatteryPercent <= 0.0f)
+		{
+			SetLightMode(ELightToolMode::Off);
+		}
+		else if (BatteryPercent < 15.0f && HandLight)
+		{
+			const float Flicker = FMath::FRandRange(0.25f, 1.0f);
+			HandLight->SetIntensity((LightMode == ELightToolMode::Flashlight ? 4500.0f : 2200.0f) * Flicker);
+		}
+	}
+}
