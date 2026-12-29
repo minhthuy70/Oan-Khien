@@ -84,6 +84,8 @@
 
 ## 4. CÁC PHÂN ĐOẠN TÁI HIỆN QUÁ TRÌNH VỤ ÁN (PLAYABLE FLASHBACKS)
 
+![Concept Art Flashback 12 giờ trưa nắng gắt tại hành lang nhà cấp 4](assets_concept/concept_04_flashback_12h_trua.jpg)
+
 Thay vì chỉ đọc lại giấy tờ khô khan, game có **3 phân đoạn tái hiện trực tiếp quá trình vụ án** cho người chơi bước đi và chứng kiến lại từng bước sự việc. Mỗi lần bước vào hồi ức, không gian chuyển đột ngột từ **đêm mưa bão tối đen** sang **12 giờ trưa nắng gắt chói lòa, tiếng ve kêu râm ran ngột ngạt và viền màn hình méo nhẹ**:
 
 1. **Tái hiện 1 (Cuối Chương 1 — "Mầm mống hoang tưởng", ~2 phút):**
