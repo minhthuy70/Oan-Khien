@@ -15,6 +15,7 @@ public class OanKhien : ModuleRules
 			"EnhancedInput",
 			"AIModule",
 			"NavigationSystem",
+			"PhysicsCore",
 			"UMG",
 			"Slate",
 			"SlateCore"

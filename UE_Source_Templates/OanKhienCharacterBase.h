@@ -120,5 +120,10 @@ public:
 	bool IsFlashlightOn() const { return LightMode == ELightToolMode::Flashlight || LightMode == ELightToolMode::UVMode; }
 
 protected:
+	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaTime) override;
+
+private:
+	UFUNCTION()
+	void HandleCurseChanged(float NewCursePercent, float Delta);
 };

@@ -19,6 +19,7 @@ set SCRIPTS=d:\DUANCANHAN\Oan-Khien\Blender_Scripts
 "%BLENDER_EXE%" --background --python "%SCRIPTS%\build_props_ch2_ngoai_troi.py"
 "%BLENDER_EXE%" --background --python "%SCRIPTS%\build_props_nghi_le_than_ran.py"
 "%BLENDER_EXE%" --background --python "%SCRIPTS%\build_props_ch3_cong_mieu_va_hom.py"
+"%BLENDER_EXE%" --background --python "%SCRIPTS%\build_props_vietnam_90s.py"
 "%BLENDER_EXE%" --background --python "%SCRIPTS%\build_architecture_kit.py"
 
 echo.

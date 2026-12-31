@@ -6,6 +6,7 @@ import os
 import re
 import csv
 import wave
+import py_compile
 
 ROOT = r"d:\DUANCANHAN\Oan-Khien"
 ERRORS = []
@@ -58,7 +59,27 @@ def validate_cpp_uht():
         for m in re.finditer(r"DECLARE_DYNAMIC_MULTICAST_DELEGATE", text):
             if uclass_pos != -1 and m.start() > uclass_pos:
                 ERRORS.append(f"UHT LOI trong {h}: DECLARE_DYNAMIC_MULTICAST_DELEGATE dat SAU UCLASS()!")
-    print(f"[OK] UHT C++ check: {len(headers)} headers hop le 100%")
+    # Check PhysicsCore module in Build.cs (required for PhysicalMaterial)
+    build_cs = open(os.path.join(cpp_dir, "OanKhien.Build.cs"), "r", encoding="utf-8").read()
+    if '"PhysicsCore"' not in build_cs:
+        ERRORS.append("OanKhien.Build.cs thieu module PhysicsCore!")
+
+    # Check IWYU first include rule on .cpp files
+    cpps = [f for f in files if f.endswith(".cpp")]
+    for c in cpps:
+        expected_h = c.replace(".cpp", ".h")
+        first_line = open(os.path.join(cpp_dir, c), "r", encoding="utf-8").readline().strip()
+        if f'#include "{expected_h}"' not in first_line:
+            ERRORS.append(f"IWYU LOI trong {c}: dong dau phai la #include \"{expected_h}\"")
+
+    # Check Python syntax on all Tools/ scripts
+    for pyf in [os.path.join(ROOT, "Tools", "validate_project_assets.py"), os.path.join(ROOT, "Tools", "import_to_ue5.py")]:
+        try:
+            py_compile.compile(pyf, doraise=True)
+        except Exception as exc:
+            ERRORS.append(f"Python syntax error trong {pyf}: {exc}")
+
+    print(f"[OK] UHT & IWYU C++ check: {len(headers)} headers + {len(cpps)} cpps hop le 100%")
 
 
 def main():

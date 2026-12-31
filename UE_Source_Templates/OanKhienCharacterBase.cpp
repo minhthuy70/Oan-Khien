@@ -47,6 +47,27 @@ AOanKhienCharacterBase::AOanKhienCharacterBase()
 	}
 }
 
+void AOanKhienCharacterBase::BeginPlay()
+{
+	Super::BeginPlay();
+	if (RuleManager)
+	{
+		RuleManager->OnCurseChanged.AddDynamic(this, &AOanKhienCharacterBase::HandleCurseChanged);
+	}
+}
+
+void AOanKhienCharacterBase::HandleCurseChanged(float NewCursePercent, float Delta)
+{
+	if (DynamicAudio)
+	{
+		DynamicAudio->UpdateIntensityByCurse(NewCursePercent);
+	}
+	if (GlobalMPC && GetWorld())
+	{
+		UKismetMaterialLibrary::SetScalarParameterValue(GetWorld(), GlobalMPC, FName("CurseIntensity"), FMath::Clamp(NewCursePercent / 100.0f, 0.0f, 1.0f));
+	}
+}
+
 void AOanKhienCharacterBase::SetLightMode(ELightToolMode NewMode)
 {
 	if (NewMode != ELightToolMode::Off && BatteryPercent <= 0.0f)

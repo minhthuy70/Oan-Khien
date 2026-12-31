@@ -170,12 +170,26 @@ def create_uv_decal_material(mat_name, tex_asset_path, mpc):
     EDITOR_ASSET_LIB.save_loaded_asset(mat)
 
 
+def configure_looping_audio():
+    """Bat bLooping = True cho cac file am thanh moi truong / nhac nen / nhip tim."""
+    audio_dir = "/Game/OanKhien/Audio"
+    for asset_path in EDITOR_ASSET_LIB.list_assets(audio_dir):
+        name = asset_path.split("/")[-1].split(".")[0]
+        if name.startswith("AMB_") or name.startswith("MUS_") or name.endswith("_Loop"):
+            sw = EDITOR_ASSET_LIB.load_asset(asset_path)
+            if sw and isinstance(sw, unreal.SoundWave):
+                sw.set_editor_property("looping", True)
+                EDITOR_ASSET_LIB.save_loaded_asset(sw)
+
+
 def main():
     ensure_dirs()
     import_folder(os.path.join(PROJECT_ROOT, "Textures_2D"), "/Game/OanKhien/Textures", (".png", ".jpg"))
     import_folder(os.path.join(PROJECT_ROOT, "Textures_2D", "PBR_Materials"), "/Game/OanKhien/Textures/PBR", (".png",))
     import_folder(os.path.join(PROJECT_ROOT, "Audio_WAV"), "/Game/OanKhien/Audio", (".wav",))
     import_folder(os.path.join(PROJECT_ROOT, "Meshes_FBX"), "/Game/OanKhien/Meshes", (".fbx",))
+
+    configure_looping_audio()
 
     mpc = create_mpc()
     pms = create_physical_materials()
