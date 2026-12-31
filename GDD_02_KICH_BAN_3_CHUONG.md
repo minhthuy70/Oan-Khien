@@ -16,6 +16,8 @@
 
 ## CHƯƠNG 1: CĂN NHÀ BỊ NIÊM PHONG — "DẤU VẾT TRONG THAU ĐỎ" (~30 PHÚT)
 
+![Concept Art Sân nước phía sau và chiếc Thau nhựa đỏ soi Đèn UV](assets_concept/concept_03_san_nuoc_thau_do.jpg)
+
 ### 1. Không gian & Nhịp độ
 - **Khu vực:** Cổng rào rỉ sét → Sân đất đỏ → Hiên nhà → Phòng khách & Bàn thờ gia tiên → Hành lang tối → Phòng ngủ hai vợ chồng → Căn phòng phía sau → Khu nhà tắm/sân nước phía sau có **cửa hậu khóa xích**.
 - **Nhiệm vụ chính:** Tìm chìa khóa cửa hậu dẫn ra rẫy cao su để sang nhà cha mẹ Quốc Thành và Miếu Thần Rắn, đồng thời thu thập 4 manh mối đầu tiên.

@@ -1,14 +1,14 @@
 """
-OAN KHIEN — Script Tu Dong Import & Tao Vat Lieu PBR + MPC Trong UE 5.9 Editor (1 Click)
-Cach chay trong UE 5.9 Editor:
-1. Edit -> Plugins -> tim "Python Editor Script Plugin" -> Tick Enable -> Restart Editor.
-2. Tools -> Execute Python Script... -> chon file nay (Tools/import_to_ue5.py).
+OAN KHIEN — Studio Pipeline Auto-Importer & Material Builder (UE 5.9 Editor)
+Chay trong UE 5.9 Editor: Tools -> Execute Python Script... -> Tools/import_to_ue5.py
 
-Tu dong lam sach 4 viec:
-1. Tao cay thu muc /Game/OanKhien/{Textures,Materials,Audio,Meshes,Data,Blueprints,UI,Maps}
-2. Import toan bo Texture PNG/JPG, PBR Maps, 25 file WAV va FBX (neu co)
-3. Tu dong tao 4 PBR Materials hoan chinh (M_GachBong, M_TuongVoi, M_DatDo, M_GoCu) noi san Albedo/Normal/Roughness
-4. Tu dong tao Material Parameter Collection (MPC_OanKhien) voi UVIntensity, CurseIntensity, FlashbackBlend
+Tu dong thuc hien 5 cong doan:
+1. Tao cay thu muc /Game/OanKhien/{Textures,Materials,Audio,Meshes,Data,Blueprints,UI,Maps,Physics}
+2. Import toan bo PNG/JPG, PBR Maps, 25 WAV va FBX
+3. Tao 4 Physical Materials (PM_Tile, PM_Wood, PM_RedDirt, PM_WaterPuddle) cho tieng buoc chan
+4. Tao 6 Materials hoan chinh (M_GachBong, M_TuongVoi, M_DatDo, M_GoCu, M_ThauNhuaDo, M_SnakeEye_Emissive)
+   + 2 Deferred Decals (M_Decal_VetTruon, M_Decal_VachPhan_UV noi MPC UVIntensity!)
+5. Tao MPC_OanKhien (UVIntensity, CurseIntensity, FlashbackBlend)
 """
 import os
 import unreal
@@ -24,6 +24,7 @@ def ensure_dirs():
         "/Game/OanKhien/Textures",
         "/Game/OanKhien/Textures/PBR",
         "/Game/OanKhien/Materials",
+        "/Game/OanKhien/Physics",
         "/Game/OanKhien/Audio",
         "/Game/OanKhien/Meshes",
         "/Game/OanKhien/Data",
@@ -38,14 +39,12 @@ def ensure_dirs():
 
 def import_folder(local_dir, dest_game_path, extensions):
     if not os.path.isdir(local_dir):
-        unreal.log_warning(f"Bo qua thu muc chua ton tai: {local_dir}")
         return
     tasks = []
     for fname in os.listdir(local_dir):
         if any(fname.lower().endswith(ext) for ext in extensions):
-            full_path = os.path.join(local_dir, fname)
             task = unreal.AssetImportTask()
-            task.filename = full_path
+            task.filename = os.path.join(local_dir, fname)
             task.destination_path = dest_game_path
             task.automated = True
             task.replace_existing = True
@@ -53,56 +52,9 @@ def import_folder(local_dir, dest_game_path, extensions):
             tasks.append(task)
     if tasks:
         ASSET_TOOLS.import_asset_tasks(tasks)
-        unreal.log(f"Da import {len(tasks)} file vao {dest_game_path}")
-
-
-def create_pbr_material(mat_name, tex_prefix):
-    """Tao Material PBR va noi tu dong Albedo -> BaseColor, Normal -> Normal, Roughness -> Roughness."""
-    mat_path = f"/Game/OanKhien/Materials/{mat_name}"
-    if EDITOR_ASSET_LIB.does_asset_exist(mat_path):
-        mat = EDITOR_ASSET_LIB.load_asset(mat_path)
-    else:
-        mat = ASSET_TOOLS.create_asset(mat_name, "/Game/OanKhien/Materials", unreal.Material, unreal.MaterialFactoryNew())
-
-    if not mat:
-        return
-
-    albedo = EDITOR_ASSET_LIB.load_asset(f"/Game/OanKhien/Textures/PBR/{tex_prefix}_Albedo")
-    normal = EDITOR_ASSET_LIB.load_asset(f"/Game/OanKhien/Textures/PBR/{tex_prefix}_Normal")
-    rough = EDITOR_ASSET_LIB.load_asset(f"/Game/OanKhien/Textures/PBR/{tex_prefix}_Roughness")
-
-    MAT_LIB.delete_all_material_expressions(mat)
-
-    if albedo:
-        node_a = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -380, -200)
-        node_a.texture = albedo
-        MAT_LIB.connect_material_property(node_a, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
-
-    if rough:
-        # Roughness map must be Linear (sRGB off)
-        rough.set_editor_property("srgb", False)
-        EDITOR_ASSET_LIB.save_loaded_asset(rough)
-        node_r = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -380, 60)
-        node_r.texture = rough
-        node_r.sampler_type = unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR
-        MAT_LIB.connect_material_property(node_r, "R", unreal.MaterialProperty.MP_ROUGHNESS)
-
-    if normal:
-        normal.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
-        normal.set_editor_property("srgb", False)
-        EDITOR_ASSET_LIB.save_loaded_asset(normal)
-        node_n = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -380, 320)
-        node_n.texture = normal
-        node_n.sampler_type = unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL
-        MAT_LIB.connect_material_property(node_n, "RGB", unreal.MaterialProperty.MP_NORMAL)
-
-    MAT_LIB.recompile_material(mat)
-    EDITOR_ASSET_LIB.save_loaded_asset(mat)
-    unreal.log(f"Da tao xong PBR Material: {mat_path}")
 
 
 def create_mpc():
-    """Tao MPC_OanKhien chua UVIntensity, CurseIntensity, FlashbackBlend."""
     mpc_path = "/Game/OanKhien/Materials/MPC_OanKhien"
     if EDITOR_ASSET_LIB.does_asset_exist(mpc_path):
         mpc = EDITOR_ASSET_LIB.load_asset(mpc_path)
@@ -117,7 +69,105 @@ def create_mpc():
             params.append(sp)
         mpc.set_editor_property("scalar_parameters", params)
         EDITOR_ASSET_LIB.save_loaded_asset(mpc)
-        unreal.log("Da tao xong MPC_OanKhien")
+    return mpc
+
+
+def create_physical_materials():
+    specs = [
+        ("PM_Tile", unreal.PhysicalSurface.SURFACE_TYPE1, 0.7),
+        ("PM_Wood", unreal.PhysicalSurface.SURFACE_TYPE2, 0.8),
+        ("PM_RedDirt", unreal.PhysicalSurface.SURFACE_TYPE3, 0.9),
+        ("PM_WaterPuddle", unreal.PhysicalSurface.SURFACE_TYPE4, 0.25),
+    ]
+    created = {}
+    for name, stype, fric in specs:
+        path = f"/Game/OanKhien/Physics/{name}"
+        pm = EDITOR_ASSET_LIB.load_asset(path) if EDITOR_ASSET_LIB.does_asset_exist(path) else ASSET_TOOLS.create_asset(name, "/Game/OanKhien/Physics", unreal.PhysicalMaterial, unreal.PhysicalMaterialFactoryNew())
+        if pm:
+            pm.set_editor_property("surface_type", stype)
+            pm.set_editor_property("friction", fric)
+            EDITOR_ASSET_LIB.save_loaded_asset(pm)
+            created[name] = pm
+    return created
+
+
+def create_pbr_material(mat_name, tex_prefix, phys_mat=None):
+    mat_path = f"/Game/OanKhien/Materials/{mat_name}"
+    mat = EDITOR_ASSET_LIB.load_asset(mat_path) if EDITOR_ASSET_LIB.does_asset_exist(mat_path) else ASSET_TOOLS.create_asset(mat_name, "/Game/OanKhien/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    if not mat:
+        return
+    if phys_mat:
+        mat.set_editor_property("phys_material", phys_mat)
+
+    albedo = EDITOR_ASSET_LIB.load_asset(f"/Game/OanKhien/Textures/PBR/{tex_prefix}_Albedo")
+    normal = EDITOR_ASSET_LIB.load_asset(f"/Game/OanKhien/Textures/PBR/{tex_prefix}_Normal")
+    rough = EDITOR_ASSET_LIB.load_asset(f"/Game/OanKhien/Textures/PBR/{tex_prefix}_Roughness")
+
+    MAT_LIB.delete_all_material_expressions(mat)
+    if albedo:
+        na = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -380, -200)
+        na.texture = albedo
+        MAT_LIB.connect_material_property(na, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    if rough:
+        rough.set_editor_property("srgb", False)
+        EDITOR_ASSET_LIB.save_loaded_asset(rough)
+        nr = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -380, 60)
+        nr.texture = rough
+        nr.sampler_type = unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR
+        MAT_LIB.connect_material_property(nr, "R", unreal.MaterialProperty.MP_ROUGHNESS)
+    if normal:
+        normal.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+        normal.set_editor_property("srgb", False)
+        EDITOR_ASSET_LIB.save_loaded_asset(normal)
+        nn = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -380, 320)
+        nn.texture = normal
+        nn.sampler_type = unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL
+        MAT_LIB.connect_material_property(nn, "RGB", unreal.MaterialProperty.MP_NORMAL)
+
+    MAT_LIB.recompile_material(mat)
+    EDITOR_ASSET_LIB.save_loaded_asset(mat)
+
+
+def create_snake_eye_emissive():
+    mat_path = "/Game/OanKhien/Materials/M_SnakeEye_Emissive"
+    mat = EDITOR_ASSET_LIB.load_asset(mat_path) if EDITOR_ASSET_LIB.does_asset_exist(mat_path) else ASSET_TOOLS.create_asset("M_SnakeEye_Emissive", "/Game/OanKhien/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    tex = EDITOR_ASSET_LIB.load_asset("/Game/OanKhien/Textures/PBR/T_MatRan_PhatSang_Emissive")
+    if mat and tex:
+        MAT_LIB.delete_all_material_expressions(mat)
+        nt = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -420, 0)
+        nt.texture = tex
+        nmul = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionMultiply, -180, 40)
+        nmul.set_editor_property("const_b", 4.5)
+        MAT_LIB.connect_material_expressions(nt, "RGB", nmul, "A")
+        MAT_LIB.connect_material_property(nt, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+        MAT_LIB.connect_material_property(nmul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+        MAT_LIB.recompile_material(mat)
+        EDITOR_ASSET_LIB.save_loaded_asset(mat)
+
+
+def create_uv_decal_material(mat_name, tex_asset_path, mpc):
+    mat_path = f"/Game/OanKhien/Materials/{mat_name}"
+    mat = EDITOR_ASSET_LIB.load_asset(mat_path) if EDITOR_ASSET_LIB.does_asset_exist(mat_path) else ASSET_TOOLS.create_asset(mat_name, "/Game/OanKhien/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    tex = EDITOR_ASSET_LIB.load_asset(tex_asset_path)
+    if not (mat and tex):
+        return
+    mat.set_editor_property("material_domain", unreal.MaterialDomain.MD_DEFERRED_DECAL)
+    mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    MAT_LIB.delete_all_material_expressions(mat)
+    nt = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -460, -80)
+    nt.texture = tex
+    MAT_LIB.connect_material_property(nt, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    MAT_LIB.connect_material_property(nt, "A", unreal.MaterialProperty.MP_OPACITY)
+    if mpc:
+        nparam = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionCollectionParameter, -460, 200)
+        nparam.set_editor_property("collection", mpc)
+        nparam.set_editor_property("parameter_name", "UVIntensity")
+        nmul = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionMultiply, -180, 120)
+        MAT_LIB.connect_material_expressions(nt, "RGB", nmul, "A")
+        MAT_LIB.connect_material_expressions(nparam, "", nmul, "B")
+        MAT_LIB.connect_material_property(nmul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    MAT_LIB.recompile_material(mat)
+    EDITOR_ASSET_LIB.save_loaded_asset(mat)
 
 
 def main():
@@ -127,16 +177,22 @@ def main():
     import_folder(os.path.join(PROJECT_ROOT, "Audio_WAV"), "/Game/OanKhien/Audio", (".wav",))
     import_folder(os.path.join(PROJECT_ROOT, "Meshes_FBX"), "/Game/OanKhien/Meshes", (".fbx",))
 
-    for mat_name, prefix in [
-        ("M_GachBong", "T_GachBong"),
-        ("M_TuongVoi", "T_TuongVoi"),
-        ("M_DatDo", "T_DatDo"),
-        ("M_GoCu", "T_GoCu"),
-    ]:
-        create_pbr_material(mat_name, prefix)
+    mpc = create_mpc()
+    pms = create_physical_materials()
 
-    create_mpc()
-    unreal.log("=== HOAN TAT TOAN BO IMPORT + TAO MATERIAL PBR + MPC OAN KHIEN ===")
+    for mat_name, prefix, pm_key in [
+        ("M_GachBong", "T_GachBong", "PM_Tile"),
+        ("M_TuongVoi", "T_TuongVoi", None),
+        ("M_DatDo", "T_DatDo", "PM_RedDirt"),
+        ("M_GoCu", "T_GoCu", "PM_Wood"),
+        ("M_ThauNhuaDo", "T_ThauNhuaDo", None),
+    ]:
+        create_pbr_material(mat_name, prefix, pms.get(pm_key))
+
+    create_snake_eye_emissive()
+    create_uv_decal_material("M_Decal_VachPhan_UV", "/Game/OanKhien/Textures/T_Decal_VachPhan_UV", mpc)
+    create_uv_decal_material("M_Decal_BuaThauDo_UV", "/Game/OanKhien/Textures/T_BuaChuDo_UV_C04", mpc)
+    unreal.log("=== HOAN TAT TOAN BO IMPORT + PBR MATERIALS + PHYSICAL MATERIALS + UV DECALS + MPC ===")
 
 
 if __name__ == "__main__":

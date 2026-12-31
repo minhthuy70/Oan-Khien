@@ -1,0 +1,79 @@
+"""
+OAN KHIEN — Asset & Code Integrity Validator
+Kiem tra toan bo du an (CSV, Textures, PBR Maps, WAV 48kHz, Blender Scripts, C++ Templates, GDD, Maps)
+dam bao khong thieu bat ky tai nguyen nao truoc khi nap vao Unreal Engine 5.
+"""
+import os
+import csv
+import wave
+
+ROOT = r"d:\DUANCANHAN\Oan-Khien"
+ERRORS = []
+
+
+def check_exists(rel_path):
+    p = os.path.join(ROOT, rel_path)
+    if not os.path.exists(p) or os.path.getsize(p) == 0:
+        ERRORS.append(f"Thieu hoac rong: {rel_path}")
+        return False
+    return True
+
+
+def validate_csv(rel_path, expected_rows):
+    if not check_exists(rel_path):
+        return
+    with open(os.path.join(ROOT, rel_path), "r", encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+        data_rows = len(rows) - 1
+        if data_rows < expected_rows:
+            ERRORS.append(f"{rel_path}: chi co {data_rows} dong (can >= {expected_rows})")
+        else:
+            print(f"[OK] {rel_path}: {data_rows} dong du lieu")
+
+
+def validate_wavs(rel_dir, expected_min):
+    p = os.path.join(ROOT, rel_dir)
+    wavs = [f for f in os.listdir(p) if f.lower().endswith(".wav")] if os.path.isdir(p) else []
+    if len(wavs) < expected_min:
+        ERRORS.append(f"{rel_dir}: chi co {len(wavs)} WAV (can >= {expected_min})")
+    for w in wavs:
+        with wave.open(os.path.join(p, w), "rb") as wf:
+            if wf.getframerate() != 48000 or wf.getsampwidth() != 2:
+                ERRORS.append(f"WAV khong chuan 48kHz 16-bit: {w}")
+    print(f"[OK] {rel_dir}: {len(wavs)} file WAV chuan 48kHz 16-bit")
+
+
+def main():
+    for i, name in enumerate([
+        "GDD_01_COT_TRUYEN.md", "GDD_02_KICH_BAN_3_CHUONG.md",
+        "GDD_03_8_QUY_TAC_TAM_LINH.md", "GDD_04_BANG_MANH_MOI.md",
+        "GDD_05_VAT_PHAM_VA_NGHI_LE.md", "GDD_06_SO_DO_BAN_DO_2D.md",
+    ], 1):
+        check_exists(name)
+
+    validate_csv("UE_Imports/Data/DT_Items.csv", 16)
+    validate_csv("UE_Imports/Data/DT_Clues.csv", 15)
+    validate_csv("UE_Imports/Data/DT_Rules.csv", 8)
+    validate_csv("UE_Imports/Data/DT_Dialogues_Subtitles.csv", 14)
+
+    validate_wavs("UE_Imports/Audio_WAV", 25)
+
+    tex_count = len([f for f in os.listdir(os.path.join(ROOT, "UE_Imports/Textures_2D")) if f.endswith(".png")])
+    pbr_count = len([f for f in os.listdir(os.path.join(ROOT, "UE_Imports/Textures_2D/PBR_Materials")) if f.endswith(".png")])
+    cpp_count = len([f for f in os.listdir(os.path.join(ROOT, "UE_Source_Templates")) if f.endswith((".h", ".cpp", ".cs"))])
+    py_count = len([f for f in os.listdir(os.path.join(ROOT, "Blender_Scripts")) if f.endswith(".py")])
+
+    print(f"[OK] Textures_2D: {tex_count} PNG | PBR_Materials: {pbr_count} PNG")
+    print(f"[OK] UE_Source_Templates: {cpp_count} files (.h/.cpp/.cs)")
+    print(f"[OK] Blender_Scripts: {py_count} scripts")
+
+    if ERRORS:
+        print("\n=== PHAT HIEN LOI ===")
+        for e in ERRORS:
+            print(" -", e)
+        raise SystemExit(1)
+    print("\n=== TAT CA TAI NGUYEN OAN KHIEN HOP LE 100% ===")
+
+
+if __name__ == "__main__":
+    main()

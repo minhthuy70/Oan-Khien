@@ -1,6 +1,6 @@
 @echo off
 echo ============================================================
-echo OAN KHIEN - Tu dong chay ca 4 Script Blender xuat toan bo FBX
+echo OAN KHIEN - Tu dong chay ca 5 Script Blender xuat toan bo FBX
 echo ============================================================
 
 set BLENDER_EXE=D:\Blender\blender.exe
@@ -18,6 +18,7 @@ set SCRIPTS=d:\DUANCANHAN\Oan-Khien\Blender_Scripts
 "%BLENDER_EXE%" --background --python "%SCRIPTS%\build_props_ch1_nha_cap_4.py"
 "%BLENDER_EXE%" --background --python "%SCRIPTS%\build_props_ch2_ngoai_troi.py"
 "%BLENDER_EXE%" --background --python "%SCRIPTS%\build_props_nghi_le_than_ran.py"
+"%BLENDER_EXE%" --background --python "%SCRIPTS%\build_props_ch3_cong_mieu_va_hom.py"
 "%BLENDER_EXE%" --background --python "%SCRIPTS%\build_architecture_kit.py"
 
 echo.
