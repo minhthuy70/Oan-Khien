@@ -38,6 +38,7 @@ void AOanKhienCheckpointAltar::OnInteract_Implementation(AActor* Interactor)
 		SaveObj->InventoryItems = Player->Inventory->Items;
 		SaveObj->BaguaMirrorUsesLeft = Player->Inventory->BaguaMirrorUsesLeft;
 		SaveObj->bMainAltarIncenseLit = Player->RuleManager ? Player->RuleManager->bMainAltarIncenseLit : false;
+		SaveObj->OpenedDoorsOrSolvedPuzzles = Player->UnlockedDoorIDs;
 		if (Player->EvidenceBoard)
 		{
 			SaveObj->CollectedClues = Player->EvidenceBoard->CollectedClues;

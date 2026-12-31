@@ -58,6 +58,8 @@
 
 ## CHƯƠNG 3: MIẾU THẦN RẮN & HẦM KÝ ỨC — "OÁN KHIÊN TỰ PHẢN" (~30–40 PHÚT)
 
+![Concept Art Hầm Ký Ức ảo giác bên dưới Miếu Thần Rắn](assets_concept/concept_05_ham_ky_uc_ao_giac.jpg)
+
 ### 1. Không gian & Cú Twist Hoàn Chỉnh
 - **Khu vực:** Sân miếu rêu phong → Chính điện Miếu Thần Rắn → **Hầm ngầm / Không gian Ảo giác Tâm trí** (nơi các hành lang nhà cấp 4 tái hiện méo mó đan xen tượng đá và vảy rắn).
 - **Giải mã trên Bảng Manh Mối (Evidence Board):**

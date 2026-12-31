@@ -185,6 +185,7 @@ def main():
         ("M_TuongVoi", "T_TuongVoi", None),
         ("M_DatDo", "T_DatDo", "PM_RedDirt"),
         ("M_GoCu", "T_GoCu", "PM_Wood"),
+        ("M_MaiTon", "T_MaiTon", None),
         ("M_ThauNhuaDo", "T_ThauNhuaDo", None),
     ]:
         create_pbr_material(mat_name, prefix, pms.get(pm_key))

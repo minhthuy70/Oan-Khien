@@ -54,6 +54,7 @@ void AOanKhienSnakeStatueActor::Tick(float DeltaTime)
 	if (bLitByFlashlight)
 	{
 		ExposureSeconds += DeltaTime;
+		OnStatueTriggered.Broadcast(FMath::Clamp(ExposureSeconds / ViolationThresholdSeconds, 0.0f, 1.0f));
 		// Đầu tượng rắn từ từ quay hướng về phía người chơi
 		const FRotator TargetRot = UKismetMathLibrary::FindLookAtRotation(HeadMesh->GetComponentLocation(), Player->FirstPersonCamera->GetComponentLocation());
 		const FRotator SmoothRot = FMath::RInterpTo(HeadMesh->GetComponentRotation(), TargetRot, DeltaTime, 3.0f);

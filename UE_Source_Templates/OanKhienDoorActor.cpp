@@ -46,6 +46,10 @@ void AOanKhienDoorActor::OnInteract_Implementation(AActor* Interactor)
 			{
 				Player->Inventory->RemoveItem(RequiredKeyID, 1);
 				bIsLocked = false;
+				if (DoorSaveID != NAME_None)
+				{
+					Player->UnlockedDoorIDs.Add(DoorSaveID);
+				}
 			}
 			else
 			{

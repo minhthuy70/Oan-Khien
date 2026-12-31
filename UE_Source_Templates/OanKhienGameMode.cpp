@@ -5,6 +5,8 @@
 #include "InventoryComponent.h"
 #include "RuleManagerComponent.h"
 #include "EvidenceBoardComponent.h"
+#include "OanKhienDoorActor.h"
+#include "EngineUtils.h"
 
 AOanKhienGameMode::AOanKhienGameMode()
 {
@@ -49,6 +51,18 @@ bool AOanKhienGameMode::LoadGameProgress(AActor* PlayerActor)
 	{
 		Player->EvidenceBoard->CollectedClues = Loaded->CollectedClues;
 		Player->EvidenceBoard->UnlockedDeductions = Loaded->UnlockedDeductions;
+	}
+
+	Player->UnlockedDoorIDs = Loaded->OpenedDoorsOrSolvedPuzzles;
+	for (TActorIterator<AOanKhienDoorActor> It(GetWorld()); It; ++It)
+	{
+		if (AOanKhienDoorActor* Door = *It)
+		{
+			if (Door->DoorSaveID != NAME_None && Player->UnlockedDoorIDs.Contains(Door->DoorSaveID))
+			{
+				Door->RestoreUnlockedState();
+			}
+		}
 	}
 
 	return true;

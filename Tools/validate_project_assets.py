@@ -1,9 +1,9 @@
 """
-OAN KHIEN — Asset & Code Integrity Validator
-Kiem tra toan bo du an (CSV, Textures, PBR Maps, WAV 48kHz, Blender Scripts, C++ Templates, GDD, Maps)
-dam bao khong thieu bat ky tai nguyen nao truoc khi nap vao Unreal Engine 5.
+OAN KHIEN — Asset & C++ UHT Integrity Validator
+Kiem tra toan bo du an (CSV, Textures, PBR Maps, WAV 48kHz, Blender Scripts, C++ UHT rules, GDD, Maps).
 """
 import os
+import re
 import csv
 import wave
 
@@ -43,20 +43,38 @@ def validate_wavs(rel_dir, expected_min):
     print(f"[OK] {rel_dir}: {len(wavs)} file WAV chuan 48kHz 16-bit")
 
 
+def validate_cpp_uht():
+    cpp_dir = os.path.join(ROOT, "UE_Source_Templates")
+    files = os.listdir(cpp_dir)
+    headers = [f for f in files if f.endswith(".h")]
+    for h in headers:
+        text = open(os.path.join(cpp_dir, h), "r", encoding="utf-8").read()
+        if "#pragma once" not in text:
+            ERRORS.append(f"Thieu #pragma once trong {h}")
+        if ".generated.h" not in text:
+            ERRORS.append(f"Thieu #include .generated.h trong {h}")
+        # Check DECLARE_DYNAMIC_MULTICAST_DELEGATE appears BEFORE UCLASS(
+        uclass_pos = text.find("UCLASS(")
+        for m in re.finditer(r"DECLARE_DYNAMIC_MULTICAST_DELEGATE", text):
+            if uclass_pos != -1 and m.start() > uclass_pos:
+                ERRORS.append(f"UHT LOI trong {h}: DECLARE_DYNAMIC_MULTICAST_DELEGATE dat SAU UCLASS()!")
+    print(f"[OK] UHT C++ check: {len(headers)} headers hop le 100%")
+
+
 def main():
-    for i, name in enumerate([
+    for name in [
         "GDD_01_COT_TRUYEN.md", "GDD_02_KICH_BAN_3_CHUONG.md",
         "GDD_03_8_QUY_TAC_TAM_LINH.md", "GDD_04_BANG_MANH_MOI.md",
         "GDD_05_VAT_PHAM_VA_NGHI_LE.md", "GDD_06_SO_DO_BAN_DO_2D.md",
-    ], 1):
+    ]:
         check_exists(name)
 
     validate_csv("UE_Imports/Data/DT_Items.csv", 16)
     validate_csv("UE_Imports/Data/DT_Clues.csv", 15)
     validate_csv("UE_Imports/Data/DT_Rules.csv", 8)
     validate_csv("UE_Imports/Data/DT_Dialogues_Subtitles.csv", 14)
-
-    validate_wavs("UE_Imports/Audio_WAV", 25)
+    validate_wavs("UE_Imports/Audio_WAV", 28)
+    validate_cpp_uht()
 
     tex_count = len([f for f in os.listdir(os.path.join(ROOT, "UE_Imports/Textures_2D")) if f.endswith(".png")])
     pbr_count = len([f for f in os.listdir(os.path.join(ROOT, "UE_Imports/Textures_2D/PBR_Materials")) if f.endswith(".png")])
@@ -72,7 +90,7 @@ def main():
         for e in ERRORS:
             print(" -", e)
         raise SystemExit(1)
-    print("\n=== TAT CA TAI NGUYEN OAN KHIEN HOP LE 100% ===")
+    print("\n=== TAT CA TAI NGUYEN & C++ OAN KHIEN HOP LE 100% ===")
 
 
 if __name__ == "__main__":

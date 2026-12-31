@@ -11,6 +11,8 @@ class URuleManagerComponent;
 class UInventoryComponent;
 class UEvidenceBoardComponent;
 class URitualManagerComponent;
+class UOanKhienDynamicAudioManager;
+class UMaterialParameterCollection;
 
 UENUM(BlueprintType)
 enum class ELightToolMode : uint8
@@ -56,6 +58,13 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "OanKhien|Systems")
 	TObjectPtr<URitualManagerComponent> RitualManager;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "OanKhien|Systems")
+	TObjectPtr<UOanKhienDynamicAudioManager> DynamicAudio;
+
+	/** Gắn MPC_OanKhien để tự bật/tắt chữ UV phát sáng khi chuyển Đèn UV (phím 2) */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|Light")
+	TObjectPtr<UMaterialParameterCollection> GlobalMPC;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|Movement")
 	float WalkSpeed = 240.0f;
 
@@ -70,6 +79,9 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "OanKhien|Stats")
 	float BatteryPercent = 100.0f;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "OanKhien|Save")
+	TSet<FName> UnlockedDoorIDs;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "OanKhien|State")
 	bool bIsSprinting = false;

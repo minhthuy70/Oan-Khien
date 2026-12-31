@@ -6,6 +6,8 @@
 
 class UStaticMeshComponent;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnStatueTriggered, float, Intensity01);
+
 /**
  * Tượng Thần Rắn tại Chính điện Chương 3 (hiện thực hóa Luật 7):
  * - Gắn SM_TuongThanRan_Base và SM_TuongThanRan_Head (từ Blender Script)
@@ -34,8 +36,6 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "OanKhien|Events")
 	FOnStatueTriggered OnStatueTriggered;
-
-	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnStatueTriggered, float, Intensity01);
 
 protected:
 	virtual void Tick(float DeltaTime) override;

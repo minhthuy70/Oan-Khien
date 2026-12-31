@@ -30,6 +30,9 @@ public:
 	TObjectPtr<UStaticMeshComponent> DoorMesh;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|Door")
+	FName DoorSaveID = NAME_None;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|Door")
 	bool bIsLocked = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|Door")
@@ -54,6 +57,10 @@ public:
 	/** Dán Bùa cổ khóa cứng cửa trong 25 giây không cho thực thể phá vào */
 	UFUNCTION(BlueprintCallable, Category = "OanKhien|Door")
 	bool TryApplyTalismanSeal(AActor* Interactor);
+
+	/** Khôi phục trạng thái cửa đã mở khóa sau khi Load SaveGame */
+	UFUNCTION(BlueprintCallable, Category = "OanKhien|Door")
+	void RestoreUnlockedState() { bIsLocked = false; }
 
 	virtual void OnInteract_Implementation(AActor* Interactor) override;
 	virtual void OnSecondaryInteract_Implementation(AActor* Interactor, bool bPressed) override;

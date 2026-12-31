@@ -7,7 +7,9 @@
 #include "InventoryComponent.h"
 #include "EvidenceBoardComponent.h"
 #include "RitualManagerComponent.h"
+#include "OanKhienDynamicAudioManager.h"
 #include "OanKhienInteractInterface.h"
+#include "Kismet/KismetMaterialLibrary.h"
 
 AOanKhienCharacterBase::AOanKhienCharacterBase()
 {
@@ -35,6 +37,7 @@ AOanKhienCharacterBase::AOanKhienCharacterBase()
 	Inventory = CreateDefaultSubobject<UInventoryComponent>(TEXT("Inventory"));
 	EvidenceBoard = CreateDefaultSubobject<UEvidenceBoardComponent>(TEXT("EvidenceBoard"));
 	RitualManager = CreateDefaultSubobject<URitualManagerComponent>(TEXT("RitualManager"));
+	DynamicAudio = CreateDefaultSubobject<UOanKhienDynamicAudioManager>(TEXT("DynamicAudio"));
 
 	if (UCharacterMovementComponent* Move = GetCharacterMovement())
 	{
@@ -54,6 +57,11 @@ void AOanKhienCharacterBase::SetLightMode(ELightToolMode NewMode)
 	}
 
 	LightMode = NewMode;
+	if (GlobalMPC && GetWorld())
+	{
+		const float UVVal = (LightMode == ELightToolMode::UVMode) ? 1.0f : 0.0f;
+		UKismetMaterialLibrary::SetScalarParameterValue(GetWorld(), GlobalMPC, FName("UVIntensity"), UVVal);
+	}
 	switch (LightMode)
 	{
 	case ELightToolMode::Off:
