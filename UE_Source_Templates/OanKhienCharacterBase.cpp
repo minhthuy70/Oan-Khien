@@ -2,11 +2,13 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
 #include "Components/SpotLightComponent.h"
+#include "Components/InputComponent.h"
+#include "Blueprint/UserWidget.h"
 #include "RuleManagerComponent.h"
 #include "InventoryComponent.h"
 #include "EvidenceBoardComponent.h"
-#include "RitualManagerComponent.h"
 #include "OanKhienDynamicAudioManager.h"
 #include "OanKhienInteractInterface.h"
 #include "OanKhienDoorActor.h"
@@ -14,6 +16,8 @@
 #include "OanKhienSnakeEntityCharacter.h"
 #include "SnakeEntityAIController.h"
 #include "OanKhienSettingsSubsystem.h"
+#include "OanKhienHUDWidgetBase.h"
+#include "OanKhienGameMode.h"
 #include "EngineUtils.h"
 #include "Kismet/KismetMaterialLibrary.h"
 #include "Kismet/GameplayStatics.h"
@@ -61,6 +65,54 @@ void AOanKhienCharacterBase::BeginPlay()
 	{
 		RuleManager->OnCurseChanged.AddDynamic(this, &AOanKhienCharacterBase::HandleCurseChanged);
 	}
+	if (RitualManager)
+	{
+		RitualManager->OnEndingTriggered.AddDynamic(this, &AOanKhienCharacterBase::HandleRitualEndingTriggered);
+	}
+	if (HUDWidgetClass && IsLocallyControlled())
+	{
+		if (APlayerController* PC = Cast<APlayerController>(GetController()))
+		{
+			ActiveHUDWidget = CreateWidget<UOanKhienHUDWidgetBase>(PC, HUDWidgetClass);
+			if (ActiveHUDWidget)
+			{
+				ActiveHUDWidget->AddToViewport();
+				ActiveHUDWidget->UpdateInteractPrompt(FText::GetEmpty(), false);
+			}
+		}
+	}
+}
+
+void AOanKhienCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+	if (!PlayerInputComponent)
+	{
+		return;
+	}
+
+	PlayerInputComponent->BindAxis("MoveForward", this, &AOanKhienCharacterBase::MoveForward);
+	PlayerInputComponent->BindAxis("MoveRight", this, &AOanKhienCharacterBase::MoveRight);
+	PlayerInputComponent->BindAxis("Turn", this, &AOanKhienCharacterBase::TurnInput);
+	PlayerInputComponent->BindAxis("LookUp", this, &AOanKhienCharacterBase::LookUpInput);
+
+	PlayerInputComponent->BindAction("Interact", IE_Pressed, this, &AOanKhienCharacterBase::HandleInteractInput);
+	PlayerInputComponent->BindAction("SecondaryInteract", IE_Pressed, this, &AOanKhienCharacterBase::StartSecondaryInteract);
+	PlayerInputComponent->BindAction("SecondaryInteract", IE_Released, this, &AOanKhienCharacterBase::StopSecondaryInteract);
+	PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AOanKhienCharacterBase::HandleSprintPressed);
+	PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AOanKhienCharacterBase::HandleSprintReleased);
+	PlayerInputComponent->BindAction("Crouch", IE_Pressed, this, &AOanKhienCharacterBase::HandleCrouchToggle);
+	PlayerInputComponent->BindAction("CameraFlash", IE_Pressed, this, &AOanKhienCharacterBase::HandleCameraFlashInput);
+	PlayerInputComponent->BindAction("HoldBreath", IE_Pressed, this, &AOanKhienCharacterBase::StartHoldBreath);
+	PlayerInputComponent->BindAction("HoldBreath", IE_Released, this, &AOanKhienCharacterBase::StopHoldBreath);
+
+	PlayerInputComponent->BindAction("QuickSlot1", IE_Pressed, this, &AOanKhienCharacterBase::UseQuickSlot1);
+	PlayerInputComponent->BindAction("QuickSlot2", IE_Pressed, this, &AOanKhienCharacterBase::UseQuickSlot2);
+	PlayerInputComponent->BindAction("QuickSlot3", IE_Pressed, this, &AOanKhienCharacterBase::UseQuickSlot3);
+	PlayerInputComponent->BindAction("QuickSlot4", IE_Pressed, this, &AOanKhienCharacterBase::UseQuickSlot4);
+	PlayerInputComponent->BindAction("QuickSlot5", IE_Pressed, this, &AOanKhienCharacterBase::UseQuickSlot5);
+	PlayerInputComponent->BindAction("QuickSlot6", IE_Pressed, this, &AOanKhienCharacterBase::UseQuickSlot6);
+	PlayerInputComponent->BindAction("QuickSlot7", IE_Pressed, this, &AOanKhienCharacterBase::UseQuickSlot7);
 }
 
 void AOanKhienCharacterBase::HandleCurseChanged(float NewCursePercent, float Delta)
@@ -75,6 +127,17 @@ void AOanKhienCharacterBase::HandleCurseChanged(float NewCursePercent, float Del
 	}
 }
 
+void AOanKhienCharacterBase::HandleRitualEndingTriggered(EOanKhienEnding Ending)
+{
+	if (GetWorld())
+	{
+		if (AOanKhienGameMode* GM = Cast<AOanKhienGameMode>(GetWorld()->GetAuthGameMode()))
+		{
+			GM->RecordAndTriggerEnding(Ending);
+		}
+	}
+}
+
 void AOanKhienCharacterBase::SetLightMode(ELightToolMode NewMode)
 {
 	if (NewMode != ELightToolMode::Off && BatteryPercent <= 0.0f)
@@ -82,6 +145,11 @@ void AOanKhienCharacterBase::SetLightMode(ELightToolMode NewMode)
 		LightMode = ELightToolMode::Off;
 		HandLight->SetVisibility(false);
 		return;
+	}
+
+	if (LightMode != NewMode && FlashlightClickSFX && GetWorld())
+	{
+		UGameplayStatics::PlaySound2D(GetWorld(), FlashlightClickSFX, 0.65f);
 	}
 
 	LightMode = NewMode;
@@ -125,6 +193,10 @@ bool AOanKhienCharacterBase::TryTriggerCameraFlash()
 
 	BatteryPercent = FMath::Max(0.0f, BatteryPercent - 10.0f);
 	FlashCooldownRemaining = FlashCooldownSeconds;
+	if (CameraFlashSFX && GetWorld())
+	{
+		UGameplayStatics::PlaySound2D(GetWorld(), CameraFlashSFX, 0.9f);
+	}
 
 	// Làm choáng thực thể phía trước mặt trong phạm vi 900cm và góc nón ~45 độ
 	if (FirstPersonCamera && GetWorld())
@@ -176,6 +248,16 @@ AActor* AOanKhienCharacterBase::TraceInteractable(float ReachDistance) const
 	return nullptr;
 }
 
+bool AOanKhienCharacterBase::TryInteract()
+{
+	if (AActor* Target = TraceInteractable(250.0f))
+	{
+		IOanKhienInteractInterface::Execute_OnInteract(Target, this);
+		return true;
+	}
+	return false;
+}
+
 void AOanKhienCharacterBase::SetSprinting(bool bWantSprint)
 {
 	bIsSprinting = bWantSprint && Stamina > 5.0f && !bIsCrouched && !bIsHiddenInCabinet;
@@ -194,8 +276,16 @@ void AOanKhienCharacterBase::Tick(float DeltaTime)
 		FlashCooldownRemaining = FMath::Max(0.0f, FlashCooldownRemaining - DeltaTime);
 	}
 
-	// Cập nhật Stamina chạy nhanh
-	if (bIsSprinting && GetVelocity().Size2D() > 10.0f)
+	// Cập nhật Stamina (Chạy nhanh hoặc Nín thở trong tủ)
+	if (bIsHoldingBreath)
+	{
+		Stamina = FMath::Max(0.0f, Stamina - 14.0f * DeltaTime);
+		if (Stamina <= 0.0f || !bIsHiddenInCabinet)
+		{
+			bIsHoldingBreath = false;
+		}
+	}
+	else if (bIsSprinting && GetVelocity().Size2D() > 10.0f)
 	{
 		Stamina = FMath::Max(0.0f, Stamina - 18.0f * DeltaTime);
 		if (Stamina <= 0.0f)
@@ -208,10 +298,15 @@ void AOanKhienCharacterBase::Tick(float DeltaTime)
 		Stamina = FMath::Min(100.0f, Stamina + 12.0f * DeltaTime);
 	}
 
-	// Pin đèn giảm nhẹ khi bật và chập chờn dưới 15%
+	// Pin đèn giảm nhẹ khi bật và chập chờn dưới 15%; Đèn dầu dịu Oán Khí
 	if (LightMode != ELightToolMode::Off)
 	{
-		const float DrainRate = (LightMode == ELightToolMode::UVMode) ? 1.8f : 0.8f;
+		if (LightMode == ELightToolMode::OilLamp && RuleManager && RuleManager->CurrentCurse > 0.0f)
+		{
+			RuleManager->ModifyCurse(-0.35f * DeltaTime);
+		}
+
+		const float DrainRate = (LightMode == ELightToolMode::UVMode) ? 1.8f : (LightMode == ELightToolMode::OilLamp ? 0.45f : 0.8f);
 		BatteryPercent = FMath::Max(0.0f, BatteryPercent - DrainRate * DeltaTime);
 		if (BatteryPercent <= 0.0f)
 		{
@@ -225,6 +320,36 @@ void AOanKhienCharacterBase::Tick(float DeltaTime)
 	}
 
 	UpdateProceduralHeadbob(DeltaTime);
+
+	InteractTraceAccum += DeltaTime;
+	if (InteractTraceAccum >= 0.05f)
+	{
+		InteractTraceAccum = 0.0f;
+		UpdateInteractionAndHUD();
+	}
+}
+
+void AOanKhienCharacterBase::UpdateInteractionAndHUD()
+{
+	FocusedInteractable = bIsHiddenInCabinet ? nullptr : TraceInteractable(250.0f);
+
+	if (!ActiveHUDWidget)
+	{
+		return;
+	}
+
+	if (FocusedInteractable)
+	{
+		const FText Prompt = IOanKhienInteractInterface::Execute_GetInteractPrompt(FocusedInteractable);
+		ActiveHUDWidget->UpdateInteractPrompt(Prompt, !Prompt.IsEmpty());
+	}
+	else
+	{
+		ActiveHUDWidget->UpdateInteractPrompt(FText::GetEmpty(), false);
+	}
+
+	const float Curse01 = RuleManager ? (RuleManager->CurrentCurse / 100.0f) : 0.0f;
+	ActiveHUDWidget->UpdateVitals(Stamina / 100.0f, BatteryPercent / 100.0f, Curse01);
 }
 
 void AOanKhienCharacterBase::UpdateProceduralHeadbob(float DeltaTime)
@@ -244,7 +369,7 @@ void AOanKhienCharacterBase::UpdateProceduralHeadbob(float DeltaTime)
 	}
 
 	const float Speed2D = GetVelocity().Size2D();
-	if (bDisableBob || Speed2D < 15.0f)
+	if (Speed2D < 15.0f)
 	{
 		const FVector RestLoc = FMath::VInterpTo(FirstPersonCamera->GetRelativeLocation(), BaseCameraRelativeLoc, DeltaTime, 10.0f);
 		FirstPersonCamera->SetRelativeLocation(RestLoc);
@@ -254,6 +379,25 @@ void AOanKhienCharacterBase::UpdateProceduralHeadbob(float DeltaTime)
 	const float BobFreq = bIsSprinting ? 13.0f : (bIsCrouched ? 5.5f : 8.5f);
 	const float BobAmpZ = bIsSprinting ? 3.2f : (bIsCrouched ? 1.1f : 2.0f);
 	HeadbobPhase += DeltaTime * BobFreq;
+
+	// Kích hoạt tiếng bước chân 4 bề mặt khớp từng nhịp chân (mỗi nửa chu kỳ PI)
+	const int32 StepCycle = FMath::FloorToInt(HeadbobPhase / PI);
+	if (StepCycle > LastFootstepCycle)
+	{
+		LastFootstepCycle = StepCycle;
+		if (DynamicAudio && !bIsCrouched)
+		{
+			DynamicAudio->PlaySurfaceFootstep();
+		}
+	}
+
+	if (bDisableBob)
+	{
+		const FVector RestLoc = FMath::VInterpTo(FirstPersonCamera->GetRelativeLocation(), BaseCameraRelativeLoc, DeltaTime, 10.0f);
+		FirstPersonCamera->SetRelativeLocation(RestLoc);
+		return;
+	}
+
 	const FVector TargetLoc = BaseCameraRelativeLoc + FVector(0.0f, FMath::Cos(HeadbobPhase * 0.5f) * BobAmpZ * 0.6f, FMath::Sin(HeadbobPhase) * BobAmpZ);
 	FirstPersonCamera->SetRelativeLocation(FMath::VInterpTo(FirstPersonCamera->GetRelativeLocation(), TargetLoc, DeltaTime, 16.0f));
 }
@@ -268,6 +412,43 @@ bool AOanKhienCharacterBase::UseQuickSlot(int32 SlotIndex)
 	case 2:
 		SetLightMode(LightMode == ELightToolMode::UVMode ? ELightToolMode::Off : ELightToolMode::UVMode);
 		return true;
+	case 3: // Máy ghi âm EVP: Quét âm thanh siêu nhiên trong bán kính 1400cm
+		if (Inventory && Inventory->HasItem(FName("ITM_EVPRecorder")) && GetWorld())
+		{
+			if (EVPScanSFX)
+			{
+				UGameplayStatics::PlaySound2D(GetWorld(), EVPScanSFX, 0.7f);
+			}
+			float NearestDist = 99999.0f;
+			bool bDetected = false;
+			for (TActorIterator<AOanKhienSnakeEntityCharacter> It(GetWorld()); It; ++It)
+			{
+				if (const AOanKhienSnakeEntityCharacter* Entity = *It)
+				{
+					const float Dist = FVector::Dist(GetActorLocation(), Entity->GetActorLocation());
+					NearestDist = FMath::Min(NearestDist, Dist);
+					if (Dist <= 1400.0f)
+					{
+						bDetected = true;
+					}
+				}
+			}
+			OnEVPPulse.Broadcast(bDetected, NearestDist);
+			return true;
+		}
+		return false;
+	case 4: // Nhang trầm (giảm 30% Oán Khí) hoặc bật/tắt Đèn dầu
+		if (Inventory && RuleManager && RuleManager->CurrentCurse >= 10.0f && Inventory->RemoveItem(FName("ITM_Incense"), 1))
+		{
+			RuleManager->ModifyCurse(-30.0f);
+			return true;
+		}
+		if (Inventory && Inventory->HasItem(FName("ITM_OilLamp")))
+		{
+			SetLightMode(LightMode == ELightToolMode::OilLamp ? ELightToolMode::Off : ELightToolMode::OilLamp);
+			return true;
+		}
+		return false;
 	case 5: // Muối hột: Rải vạch muối chắn thực thể 4 giây ngay trước mặt
 		if (Inventory && GetWorld() && Inventory->RemoveItem(FName("ITM_Salt"), 1))
 		{
@@ -293,3 +474,95 @@ bool AOanKhienCharacterBase::UseQuickSlot(int32 SlotIndex)
 		return false;
 	}
 }
+
+void AOanKhienCharacterBase::MoveForward(float Value)
+{
+	if (!bIsHiddenInCabinet && Value != 0.0f)
+	{
+		AddMovementInput(GetActorForwardVector(), Value);
+	}
+}
+
+void AOanKhienCharacterBase::MoveRight(float Value)
+{
+	if (!bIsHiddenInCabinet && Value != 0.0f)
+	{
+		AddMovementInput(GetActorRightVector(), Value);
+	}
+}
+
+void AOanKhienCharacterBase::TurnInput(float Value)
+{
+	if (Value == 0.0f) return;
+	float Sens = 1.0f;
+	if (const UGameInstance* GI = GetGameInstance())
+	{
+		if (const UOanKhienSettingsSubsystem* Settings = GI->GetSubsystem<UOanKhienSettingsSubsystem>())
+		{
+			Sens = Settings->MouseSensitivity;
+		}
+	}
+	AddControllerYawInput(Value * Sens);
+}
+
+void AOanKhienCharacterBase::LookUpInput(float Value)
+{
+	if (Value == 0.0f) return;
+	float Sens = 1.0f;
+	bool bInvY = false;
+	if (const UGameInstance* GI = GetGameInstance())
+	{
+		if (const UOanKhienSettingsSubsystem* Settings = GI->GetSubsystem<UOanKhienSettingsSubsystem>())
+		{
+			Sens = Settings->MouseSensitivity;
+			bInvY = Settings->bInvertY;
+		}
+	}
+	AddControllerPitchInput(Value * Sens * (bInvY ? -1.0f : 1.0f));
+}
+
+void AOanKhienCharacterBase::HandleInteractInput() { TryInteract(); }
+
+void AOanKhienCharacterBase::StartSecondaryInteract()
+{
+	if (AActor* Target = TraceInteractable(250.0f))
+	{
+		ActiveSecondaryTarget = Target;
+		IOanKhienInteractInterface::Execute_OnSecondaryInteract(Target, this, true);
+	}
+}
+
+void AOanKhienCharacterBase::StopSecondaryInteract()
+{
+	if (ActiveSecondaryTarget)
+	{
+		IOanKhienInteractInterface::Execute_OnSecondaryInteract(ActiveSecondaryTarget, this, false);
+		ActiveSecondaryTarget = nullptr;
+	}
+}
+
+void AOanKhienCharacterBase::HandleSprintPressed() { SetSprinting(true); }
+void AOanKhienCharacterBase::HandleSprintReleased() { SetSprinting(false); }
+
+void AOanKhienCharacterBase::HandleCrouchToggle()
+{
+	if (bIsHiddenInCabinet) return;
+	if (bIsCrouched) UnCrouch();
+	else
+	{
+		SetSprinting(false);
+		Crouch();
+	}
+}
+
+void AOanKhienCharacterBase::HandleCameraFlashInput() { TryTriggerCameraFlash(); }
+void AOanKhienCharacterBase::StartHoldBreath() { if (bIsHiddenInCabinet && Stamina > 5.0f) bIsHoldingBreath = true; }
+void AOanKhienCharacterBase::StopHoldBreath() { bIsHoldingBreath = false; }
+
+void AOanKhienCharacterBase::UseQuickSlot1() { UseQuickSlot(1); }
+void AOanKhienCharacterBase::UseQuickSlot2() { UseQuickSlot(2); }
+void AOanKhienCharacterBase::UseQuickSlot3() { UseQuickSlot(3); }
+void AOanKhienCharacterBase::UseQuickSlot4() { UseQuickSlot(4); }
+void AOanKhienCharacterBase::UseQuickSlot5() { UseQuickSlot(5); }
+void AOanKhienCharacterBase::UseQuickSlot6() { UseQuickSlot(6); }
+void AOanKhienCharacterBase::UseQuickSlot7() { UseQuickSlot(7); }

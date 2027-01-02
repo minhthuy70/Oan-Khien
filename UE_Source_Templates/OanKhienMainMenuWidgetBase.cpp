@@ -2,6 +2,7 @@
 #include "Components/Button.h"
 #include "Kismet/GameplayStatics.h"
 #include "OanKhienGallerySaveGame.h"
+#include "OanKhienSettingsSubsystem.h"
 
 void UOanKhienMainMenuWidgetBase::RefreshContinueAvailability()
 {
@@ -14,6 +15,13 @@ void UOanKhienMainMenuWidgetBase::RefreshContinueAvailability()
 
 void UOanKhienMainMenuWidgetBase::StartNewGame(bool bClearPreviousSave)
 {
+	if (UGameInstance* GI = GetGameInstance())
+	{
+		if (UOanKhienSettingsSubsystem* Settings = GI->GetSubsystem<UOanKhienSettingsSubsystem>())
+		{
+			Settings->bPendingContinueFromSave = false;
+		}
+	}
 	if (bClearPreviousSave && UGameplayStatics::DoesSaveGameExist(TEXT("OanKhienSlot01"), 0))
 	{
 		UGameplayStatics::DeleteGameInSlot(TEXT("OanKhienSlot01"), 0);
@@ -25,6 +33,13 @@ void UOanKhienMainMenuWidgetBase::ContinueSavedGame()
 {
 	if (UGameplayStatics::DoesSaveGameExist(TEXT("OanKhienSlot01"), 0))
 	{
+		if (UGameInstance* GI = GetGameInstance())
+		{
+			if (UOanKhienSettingsSubsystem* Settings = GI->GetSubsystem<UOanKhienSettingsSubsystem>())
+			{
+				Settings->bPendingContinueFromSave = true;
+			}
+		}
 		UGameplayStatics::OpenLevel(this, FirstGameplayLevelName);
 	}
 }

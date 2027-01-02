@@ -1,6 +1,9 @@
 #include "OanKhienGameMode.h"
 #include "Kismet/GameplayStatics.h"
 #include "OanKhienCharacterBase.h"
+#include "OanKhienPlayerController.h"
+#include "OanKhienSettingsSubsystem.h"
+#include "OanKhienMainMenuWidgetBase.h"
 #include "OanKhienSaveGame.h"
 #include "InventoryComponent.h"
 #include "RuleManagerComponent.h"
@@ -12,6 +15,26 @@
 AOanKhienGameMode::AOanKhienGameMode()
 {
 	DefaultPawnClass = AOanKhienCharacterBase::StaticClass();
+	PlayerControllerClass = AOanKhienPlayerController::StaticClass();
+}
+
+void AOanKhienGameMode::RestartPlayer(AController* NewPlayer)
+{
+	Super::RestartPlayer(NewPlayer);
+
+	if (!NewPlayer || !GetGameInstance())
+	{
+		return;
+	}
+
+	if (UOanKhienSettingsSubsystem* Settings = GetGameInstance()->GetSubsystem<UOanKhienSettingsSubsystem>())
+	{
+		if (Settings->bPendingContinueFromSave)
+		{
+			Settings->bPendingContinueFromSave = false;
+			LoadGameProgress(NewPlayer->GetPawn());
+		}
+	}
 }
 
 bool AOanKhienGameMode::DoesSaveExist() const
@@ -77,4 +100,10 @@ bool AOanKhienGameMode::LoadGameProgress(AActor* PlayerActor)
 	}
 
 	return true;
+}
+
+void AOanKhienGameMode::RecordAndTriggerEnding(EOanKhienEnding Ending)
+{
+	UOanKhienMainMenuWidgetBase::RecordUnlockedEnding(Ending);
+	OnGameModeEndingTriggered.Broadcast(Ending);
 }

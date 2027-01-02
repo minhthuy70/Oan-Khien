@@ -59,10 +59,20 @@ def validate_cpp_uht():
         for m in re.finditer(r"DECLARE_DYNAMIC_MULTICAST_DELEGATE", text):
             if uclass_pos != -1 and m.start() > uclass_pos:
                 ERRORS.append(f"UHT LOI trong {h}: DECLARE_DYNAMIC_MULTICAST_DELEGATE dat SAU UCLASS()!")
-    # Check PhysicsCore module in Build.cs (required for PhysicalMaterial)
+    # Check required modules in Build.cs
     build_cs = open(os.path.join(cpp_dir, "OanKhien.Build.cs"), "r", encoding="utf-8").read()
-    if '"PhysicsCore"' not in build_cs:
-        ERRORS.append("OanKhien.Build.cs thieu module PhysicsCore!")
+    for mod in ["PhysicsCore", "UMG", "AIModule", "NavigationSystem", "EnhancedInput", "Slate", "SlateCore"]:
+        if f'"{mod}"' not in build_cs:
+            ERRORS.append(f"OanKhien.Build.cs thieu module {mod}!")
+
+    # Check DefaultInput & DefaultEngine snippets
+    inp_path = os.path.join(ROOT, "UE_Imports/Config_Templates/DefaultInput_OanKhien_Snippet.ini")
+    if check_exists("UE_Imports/Config_Templates/DefaultInput_OanKhien_Snippet.ini"):
+        inp_txt = open(inp_path, "r", encoding="utf-8").read()
+        for key_name in ["MoveForward", "MoveRight", "Turn", "LookUp", "Interact", "QuickSlot7"]:
+            if key_name not in inp_txt:
+                ERRORS.append(f"DefaultInput_OanKhien_Snippet.ini thieu mapping {key_name}!")
+    check_exists("UE_Imports/Config_Templates/DefaultEngine_OanKhien_Snippet.ini")
 
     # Check IWYU first include rule on .cpp files
     cpps = [f for f in files if f.endswith(".cpp")]

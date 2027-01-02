@@ -4,11 +4,12 @@ Chay trong UE 5.9 Editor: Tools -> Execute Python Script... -> Tools/import_to_u
 
 Tu dong thuc hien 5 cong doan:
 1. Tao cay thu muc /Game/OanKhien/{Textures,Materials,Audio,Meshes,Data,Blueprints,UI,Maps,Physics}
-2. Import toan bo PNG/JPG, PBR Maps, 25 WAV va FBX
+2. Import toan bo PNG/JPG, PBR Maps, 31 WAV (tu bat Loop cho AMB_/MUS_) va FBX
 3. Tao 4 Physical Materials (PM_Tile, PM_Wood, PM_RedDirt, PM_WaterPuddle) cho tieng buoc chan
-4. Tao 6 Materials hoan chinh (M_GachBong, M_TuongVoi, M_DatDo, M_GoCu, M_ThauNhuaDo, M_SnakeEye_Emissive)
-   + 2 Deferred Decals (M_Decal_VetTruon, M_Decal_VachPhan_UV noi MPC UVIntensity!)
-5. Tao MPC_OanKhien (UVIntensity, CurseIntensity, FlashbackBlend)
+4. Tao 8 Materials hoan chinh (M_GachBong, M_TuongVoi, M_DatDo, M_GoCu, M_MaiTon, M_ThauNhuaDo, M_WaterPuddle, M_Glass_Mirror, M_SnakeEye_Emissive)
+   + 3 Deferred Decals (M_Decal_VetTruon, M_Decal_VachPhan_UV, M_Decal_BuaThauDo_UV)
+   + Post-Process M_PostProcess_OanKhi_Flashback noi MPC_OanKhien!
+5. Tao MPC_OanKhien (UVIntensity, CurseIntensity, FlashbackBlend), SA_Entity_3D & 3 ReverbEffect
 """
 import os
 import unreal
@@ -203,6 +204,100 @@ def create_wet_trail_decal():
     EDITOR_ASSET_LIB.save_loaded_asset(mat)
 
 
+def create_glass_mirror_material():
+    """Tao M_Glass_Mirror (Roughness=0.04, Metallic=0.95) cho Guong di thuong Luat 6."""
+    mat_path = "/Game/OanKhien/Materials/M_Glass_Mirror"
+    mat = EDITOR_ASSET_LIB.load_asset(mat_path) if EDITOR_ASSET_LIB.does_asset_exist(mat_path) else ASSET_TOOLS.create_asset("M_Glass_Mirror", "/Game/OanKhien/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    if not mat:
+        return
+    MAT_LIB.delete_all_material_expressions(mat)
+    ncol = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -300, -120)
+    ncol.set_editor_property("constant", unreal.LinearColor(0.84, 0.87, 0.90, 1.0))
+    nmet = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, 40)
+    nmet.set_editor_property("r", 0.95)
+    nrough = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, 160)
+    nrough.set_editor_property("r", 0.04)
+    MAT_LIB.connect_material_property(ncol, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    MAT_LIB.connect_material_property(nmet, "", unreal.MaterialProperty.MP_METALLIC)
+    MAT_LIB.connect_material_property(nrough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    MAT_LIB.recompile_material(mat)
+    EDITOR_ASSET_LIB.save_loaded_asset(mat)
+
+
+def create_water_puddle_material(phys_mat=None):
+    """Tao M_WaterPuddle gan PM_WaterPuddle cho vung nuoc ngoai san va ray cao su."""
+    mat_path = "/Game/OanKhien/Materials/M_WaterPuddle"
+    mat = EDITOR_ASSET_LIB.load_asset(mat_path) if EDITOR_ASSET_LIB.does_asset_exist(mat_path) else ASSET_TOOLS.create_asset("M_WaterPuddle", "/Game/OanKhien/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    if not mat:
+        return
+    if phys_mat:
+        mat.set_editor_property("phys_material", phys_mat)
+    mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    MAT_LIB.delete_all_material_expressions(mat)
+    ncol = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -300, -140)
+    ncol.set_editor_property("constant", unreal.LinearColor(0.03, 0.04, 0.05, 1.0))
+    nrough = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, 20)
+    nrough.set_editor_property("r", 0.06)
+    nopac = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, 140)
+    nopac.set_editor_property("r", 0.45)
+    MAT_LIB.connect_material_property(ncol, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    MAT_LIB.connect_material_property(nrough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    MAT_LIB.connect_material_property(nopac, "", unreal.MaterialProperty.MP_OPACITY)
+    MAT_LIB.recompile_material(mat)
+    EDITOR_ASSET_LIB.save_loaded_asset(mat)
+
+
+def create_postprocess_material(mpc):
+    """Tao M_PostProcess_OanKhi_Flashback dieu khien boi CurseIntensity & FlashbackBlend trong MPC_OanKhien."""
+    if not mpc:
+        return
+    mat_path = "/Game/OanKhien/Materials/M_PostProcess_OanKhi_Flashback"
+    mat = EDITOR_ASSET_LIB.load_asset(mat_path) if EDITOR_ASSET_LIB.does_asset_exist(mat_path) else ASSET_TOOLS.create_asset("M_PostProcess_OanKhi_Flashback", "/Game/OanKhien/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    if not mat:
+        return
+    mat.set_editor_property("material_domain", unreal.MaterialDomain.MD_POST_PROCESS)
+    MAT_LIB.delete_all_material_expressions(mat)
+
+    nscene = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionSceneTexture, -760, -80)
+    nscene.set_editor_property("scene_texture_id", unreal.SceneTextureId.PPI_POST_PROCESS_INPUT0)
+
+    ncurse = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionCollectionParameter, -760, 160)
+    ncurse.set_editor_property("collection", mpc)
+    ncurse.set_editor_property("parameter_name", "CurseIntensity")
+
+    nflash = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionCollectionParameter, -760, 320)
+    nflash.set_editor_property("collection", mpc)
+    nflash.set_editor_property("parameter_name", "FlashbackBlend")
+
+    # Oan Khi lam toi & nga lanh tim do khi CurseIntensity tang
+    ndark_tint = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -540, 20)
+    ndark_tint.set_editor_property("constant", unreal.LinearColor(0.32, 0.14, 0.18, 1.0))
+    nmul_curse = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionMultiply, -480, -100)
+    MAT_LIB.connect_material_expressions(nscene, "Color", nmul_curse, "A")
+    MAT_LIB.connect_material_expressions(ndark_tint, "", nmul_curse, "B")
+
+    nlerp_curse = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -280, -60)
+    MAT_LIB.connect_material_expressions(nscene, "Color", nlerp_curse, "A")
+    MAT_LIB.connect_material_expressions(nmul_curse, "", nlerp_curse, "B")
+    MAT_LIB.connect_material_expressions(ncurse, "", nlerp_curse, "Alpha")
+
+    # Flashback 12h trua nam 199x am vang nang gat
+    nsepia_tint = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -540, 240)
+    nsepia_tint.set_editor_property("constant", unreal.LinearColor(1.12, 0.94, 0.68, 1.0))
+    nmul_sepia = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionMultiply, -280, 140)
+    MAT_LIB.connect_material_expressions(nscene, "Color", nmul_sepia, "A")
+    MAT_LIB.connect_material_expressions(nsepia_tint, "", nmul_sepia, "B")
+
+    nlerp_final = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -60, 20)
+    MAT_LIB.connect_material_expressions(nlerp_curse, "", nlerp_final, "A")
+    MAT_LIB.connect_material_expressions(nmul_sepia, "", nlerp_final, "B")
+    MAT_LIB.connect_material_expressions(nflash, "", nlerp_final, "Alpha")
+
+    MAT_LIB.connect_material_property(nlerp_final, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    MAT_LIB.recompile_material(mat)
+    EDITOR_ASSET_LIB.save_loaded_asset(mat)
+
+
 def create_audio_presets():
     """Tao Sound Attenuation SA_Entity_3D (co Occlusion xuyen tuong) va 3 ReverbEffect cho 3 khu vuc."""
     sa_path = "/Game/OanKhien/Audio/SA_Entity_3D"
@@ -255,9 +350,12 @@ def main():
         create_pbr_material(mat_name, prefix, pms.get(pm_key))
 
     create_snake_eye_emissive()
+    create_glass_mirror_material()
+    create_water_puddle_material(pms.get("PM_WaterPuddle"))
     create_wet_trail_decal()
     create_uv_decal_material("M_Decal_VachPhan_UV", "/Game/OanKhien/Textures/T_Decal_VachPhan_UV", mpc)
     create_uv_decal_material("M_Decal_BuaThauDo_UV", "/Game/OanKhien/Textures/T_BuaChuDo_UV_C04", mpc)
+    create_postprocess_material(mpc)
     create_audio_presets()
     unreal.log("=== HOAN TAT TOAN BO IMPORT + PBR MATERIALS + PHYSICAL MATERIALS + UV DECALS + AUDIO PRESETS + MPC ===")
 

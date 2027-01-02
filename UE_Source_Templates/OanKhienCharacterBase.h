@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "RitualManagerComponent.h"
 #include "OanKhienCharacterBase.generated.h"
 
 class UCameraComponent;
@@ -10,9 +11,10 @@ class USpotLightComponent;
 class URuleManagerComponent;
 class UInventoryComponent;
 class UEvidenceBoardComponent;
-class URitualManagerComponent;
 class UOanKhienDynamicAudioManager;
 class UMaterialParameterCollection;
+class UOanKhienHUDWidgetBase;
+class USoundBase;
 
 UENUM(BlueprintType)
 enum class ELightToolMode : uint8
@@ -23,11 +25,14 @@ enum class ELightToolMode : uint8
 	OilLamp    UMETA(DisplayName = "Đèn dầu (Hãm Oán Khí)")
 };
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnEVPPulse, bool, bDetectedAnomaly, float, NearestDistance);
+
 /**
  * Nhân vật chính Minh Khang (FPS Horror Character):
- * - Stamina, Sprint, Crouch, Nín thở khi nấp tủ
- * - Đèn pin / Đèn UV / Flash làm choáng (hồi 25s) gắn SpringArm tạo độ trễ tay cầm tự nhiên
- * - Tích hợp sẵn 4 Manager Components của Oán Khiên
+ * - Cài đặt sẵn toàn bộ trục di chuyển WASD, Xoay chuột (nhân độ nhạy & InvertY), E tương tác, Chuột phải hé nhìn, Shift chạy, Ctrl cúi, F Flash, Space nín thở, Phím 1..7
+ * - Tự động spawn WBP_HUD (nếu gắn HUDWidgetClass), quét tâm ngắm 250cm mỗi 0.05s & đồng bộ Stamina/Pin/Oán Khí
+ * - Tự động phát tiếng bước chân 4 bề mặt (Gạch/Gỗ/Đất đỏ/Vũng nước) khớp nhịp Headbob
+ * - Tự động điều khiển Đèn UV & Oán Khí qua MPC_OanKhien
  */
 UCLASS()
 class OANKHIEN_API AOanKhienCharacterBase : public ACharacter
@@ -61,9 +66,25 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "OanKhien|Systems")
 	TObjectPtr<UOanKhienDynamicAudioManager> DynamicAudio;
 
-	/** Gắn MPC_OanKhien để tự bật/tắt chữ UV phát sáng khi chuyển Đèn UV (phím 2) */
+	/** Gắn MPC_OanKhien để tự bật/tắt chữ UV phát sáng & Oán Khí PostProcess */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|Light")
 	TObjectPtr<UMaterialParameterCollection> GlobalMPC;
+
+	/** Gắn WBP_HUD để nhân vật tự tạo và đồng bộ thanh Pin/Stamina/Oán Khí/Tâm ngắm */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|UI")
+	TSubclassOf<UOanKhienHUDWidgetBase> HUDWidgetClass;
+
+	UPROPERTY(BlueprintReadOnly, Category = "OanKhien|UI")
+	TObjectPtr<UOanKhienHUDWidgetBase> ActiveHUDWidget;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|Audio")
+	TObjectPtr<USoundBase> FlashlightClickSFX;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|Audio")
+	TObjectPtr<USoundBase> CameraFlashSFX;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|Audio")
+	TObjectPtr<USoundBase> EVPScanSFX;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "OanKhien|Movement")
 	float WalkSpeed = 240.0f;
@@ -101,6 +122,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "OanKhien|Light")
 	float FlashCooldownRemaining = 0.0f;
 
+	UPROPERTY(BlueprintAssignable, Category = "OanKhien|Events")
+	FOnEVPPulse OnEVPPulse;
+
 	/** Đổi chế độ đèn (Off / Đèn pin / UV / Đèn dầu) */
 	UFUNCTION(BlueprintCallable, Category = "OanKhien|Light")
 	void SetLightMode(ELightToolMode NewMode);
@@ -113,10 +137,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "OanKhien|Interaction")
 	AActor* TraceInteractable(float ReachDistance = 250.0f) const;
 
+	/** Bấm [E] tương tác với vật thể đang nhìn trúng */
+	UFUNCTION(BlueprintCallable, Category = "OanKhien|Interaction")
+	bool TryInteract();
+
 	UFUNCTION(BlueprintCallable, Category = "OanKhien|Movement")
 	void SetSprinting(bool bWantSprint);
 
-	/** Sử dụng phím tắt 1..7 từ GDD_05 (1: Đèn, 2: UV, 3: EVP, 4: Nhang, 5: Muối, 6: Tro xóa dấu mùi, 7: Bùa dán cửa) */
+	/** Sử dụng phím tắt 1..7 từ GDD_05 (1: Đèn, 2: UV, 3: EVP, 4: Nhang/Đèn dầu, 5: Muối, 6: Tro xóa dấu mùi, 7: Bùa dán cửa) */
 	UFUNCTION(BlueprintCallable, Category = "OanKhien|Items")
 	bool UseQuickSlot(int32 SlotIndex);
 
@@ -126,12 +154,43 @@ public:
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaTime) override;
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
 private:
 	float HeadbobPhase = 0.0f;
+	int32 LastFootstepCycle = 0;
+	float InteractTraceAccum = 0.0f;
+	UPROPERTY() TObjectPtr<AActor> FocusedInteractable;
+	UPROPERTY() TObjectPtr<AActor> ActiveSecondaryTarget;
 	FVector BaseCameraRelativeLoc = FVector(0.0f, 0.0f, 64.0f);
+
 	void UpdateProceduralHeadbob(float DeltaTime);
+	void UpdateInteractionAndHUD();
+
+	void MoveForward(float Value);
+	void MoveRight(float Value);
+	void TurnInput(float Value);
+	void LookUpInput(float Value);
+	void HandleInteractInput();
+	void StartSecondaryInteract();
+	void StopSecondaryInteract();
+	void HandleSprintPressed();
+	void HandleSprintReleased();
+	void HandleCrouchToggle();
+	void HandleCameraFlashInput();
+	void StartHoldBreath();
+	void StopHoldBreath();
+	void UseQuickSlot1();
+	void UseQuickSlot2();
+	void UseQuickSlot3();
+	void UseQuickSlot4();
+	void UseQuickSlot5();
+	void UseQuickSlot6();
+	void UseQuickSlot7();
 
 	UFUNCTION()
 	void HandleCurseChanged(float NewCursePercent, float Delta);
+
+	UFUNCTION()
+	void HandleRitualEndingTriggered(EOanKhienEnding Ending);
 };

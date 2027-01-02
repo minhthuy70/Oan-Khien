@@ -28,6 +28,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Settings|Controls")
 	float MouseSensitivity = 1.0f;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Settings|Controls")
+	bool bInvertY = false;
+
+	UPROPERTY(BlueprintReadWrite, Category = "OanKhien|Session")
+	bool bPendingContinueFromSave = false;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Settings|Accessibility")
 	bool bReduceHeadbob = false;
 
