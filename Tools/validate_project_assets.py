@@ -73,7 +73,11 @@ def validate_cpp_uht():
             ERRORS.append(f"IWYU LOI trong {c}: dong dau phai la #include \"{expected_h}\"")
 
     # Check Python syntax on all Tools/ scripts
-    for pyf in [os.path.join(ROOT, "Tools", "validate_project_assets.py"), os.path.join(ROOT, "Tools", "import_to_ue5.py")]:
+    for pyf in [
+        os.path.join(ROOT, "Tools", "validate_project_assets.py"),
+        os.path.join(ROOT, "Tools", "import_to_ue5.py"),
+        os.path.join(ROOT, "Tools", "apply_ue5_configs.py"),
+    ]:
         try:
             py_compile.compile(pyf, doraise=True)
         except Exception as exc:

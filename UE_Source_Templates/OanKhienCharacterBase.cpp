@@ -10,7 +10,11 @@
 #include "OanKhienDynamicAudioManager.h"
 #include "OanKhienInteractInterface.h"
 #include "OanKhienDoorActor.h"
+#include "OanKhienSaltBarrierActor.h"
+#include "OanKhienSnakeEntityCharacter.h"
+#include "SnakeEntityAIController.h"
 #include "OanKhienSettingsSubsystem.h"
+#include "EngineUtils.h"
 #include "Kismet/KismetMaterialLibrary.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -121,6 +125,28 @@ bool AOanKhienCharacterBase::TryTriggerCameraFlash()
 
 	BatteryPercent = FMath::Max(0.0f, BatteryPercent - 10.0f);
 	FlashCooldownRemaining = FlashCooldownSeconds;
+
+	// Làm choáng thực thể phía trước mặt trong phạm vi 900cm và góc nón ~45 độ
+	if (FirstPersonCamera && GetWorld())
+	{
+		const FVector CamLoc = FirstPersonCamera->GetComponentLocation();
+		const FVector CamFwd = FirstPersonCamera->GetForwardVector();
+		for (TActorIterator<AOanKhienSnakeEntityCharacter> It(GetWorld()); It; ++It)
+		{
+			if (AOanKhienSnakeEntityCharacter* Entity = *It)
+			{
+				const float Dist = FVector::Dist(CamLoc, Entity->GetActorLocation());
+				const FVector Dir = (Entity->GetActorLocation() - CamLoc).GetSafeNormal();
+				if (Dist <= 900.0f && FVector::DotProduct(CamFwd, Dir) > 0.70f)
+				{
+					if (ASnakeEntityAIController* AI = Cast<ASnakeEntityAIController>(Entity->GetController()))
+					{
+						AI->StunEntity(2.5f);
+					}
+				}
+			}
+		}
+	}
 	return true;
 }
 
@@ -242,6 +268,14 @@ bool AOanKhienCharacterBase::UseQuickSlot(int32 SlotIndex)
 	case 2:
 		SetLightMode(LightMode == ELightToolMode::UVMode ? ELightToolMode::Off : ELightToolMode::UVMode);
 		return true;
+	case 5: // Muối hột: Rải vạch muối chắn thực thể 4 giây ngay trước mặt
+		if (Inventory && GetWorld() && Inventory->RemoveItem(FName("ITM_Salt"), 1))
+		{
+			const FVector SpawnLoc = GetActorLocation() + GetActorForwardVector() * 120.0f - FVector(0.0f, 0.0f, 80.0f);
+			GetWorld()->SpawnActor<AOanKhienSaltBarrierActor>(AOanKhienSaltBarrierActor::StaticClass(), SpawnLoc, GetActorRotation());
+			return true;
+		}
+		return false;
 	case 6: // Tro bếp: Xóa Dấu mùi (Luật 4)
 		if (Inventory && RuleManager && RuleManager->bScentMarked && Inventory->RemoveItem(FName("ITM_Ash"), 1))
 		{
