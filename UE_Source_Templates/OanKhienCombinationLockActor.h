@@ -43,6 +43,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "OanKhien|Puzzle")
 	bool TrySubmitCode(const FString& EnteredCode, AActor* PlayerActor);
 
+	UFUNCTION(BlueprintCallable, Category = "OanKhien|Puzzle")
+	void RestoreSolvedState() { bIsSolved = true; }
+
 	virtual void OnInteract_Implementation(AActor* Interactor) override;
 	virtual FText GetInteractPrompt_Implementation() const override;
 };

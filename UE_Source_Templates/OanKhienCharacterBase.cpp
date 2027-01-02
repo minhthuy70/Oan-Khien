@@ -9,7 +9,10 @@
 #include "RitualManagerComponent.h"
 #include "OanKhienDynamicAudioManager.h"
 #include "OanKhienInteractInterface.h"
+#include "OanKhienDoorActor.h"
+#include "OanKhienSettingsSubsystem.h"
 #include "Kismet/KismetMaterialLibrary.h"
+#include "Kismet/GameplayStatics.h"
 
 AOanKhienCharacterBase::AOanKhienCharacterBase()
 {
@@ -193,5 +196,66 @@ void AOanKhienCharacterBase::Tick(float DeltaTime)
 			const float Flicker = FMath::FRandRange(0.25f, 1.0f);
 			HandLight->SetIntensity((LightMode == ELightToolMode::Flashlight ? 4500.0f : 2200.0f) * Flicker);
 		}
+	}
+
+	UpdateProceduralHeadbob(DeltaTime);
+}
+
+void AOanKhienCharacterBase::UpdateProceduralHeadbob(float DeltaTime)
+{
+	if (!FirstPersonCamera || bIsHiddenInCabinet)
+	{
+		return;
+	}
+
+	bool bDisableBob = false;
+	if (UGameInstance* GI = GetGameInstance())
+	{
+		if (UOanKhienSettingsSubsystem* Settings = GI->GetSubsystem<UOanKhienSettingsSubsystem>())
+		{
+			bDisableBob = Settings->bReduceHeadbob;
+		}
+	}
+
+	const float Speed2D = GetVelocity().Size2D();
+	if (bDisableBob || Speed2D < 15.0f)
+	{
+		const FVector RestLoc = FMath::VInterpTo(FirstPersonCamera->GetRelativeLocation(), BaseCameraRelativeLoc, DeltaTime, 10.0f);
+		FirstPersonCamera->SetRelativeLocation(RestLoc);
+		return;
+	}
+
+	const float BobFreq = bIsSprinting ? 13.0f : (bIsCrouched ? 5.5f : 8.5f);
+	const float BobAmpZ = bIsSprinting ? 3.2f : (bIsCrouched ? 1.1f : 2.0f);
+	HeadbobPhase += DeltaTime * BobFreq;
+	const FVector TargetLoc = BaseCameraRelativeLoc + FVector(0.0f, FMath::Cos(HeadbobPhase * 0.5f) * BobAmpZ * 0.6f, FMath::Sin(HeadbobPhase) * BobAmpZ);
+	FirstPersonCamera->SetRelativeLocation(FMath::VInterpTo(FirstPersonCamera->GetRelativeLocation(), TargetLoc, DeltaTime, 16.0f));
+}
+
+bool AOanKhienCharacterBase::UseQuickSlot(int32 SlotIndex)
+{
+	switch (SlotIndex)
+	{
+	case 1:
+		SetLightMode(LightMode == ELightToolMode::Flashlight ? ELightToolMode::Off : ELightToolMode::Flashlight);
+		return true;
+	case 2:
+		SetLightMode(LightMode == ELightToolMode::UVMode ? ELightToolMode::Off : ELightToolMode::UVMode);
+		return true;
+	case 6: // Tro bếp: Xóa Dấu mùi (Luật 4)
+		if (Inventory && RuleManager && RuleManager->bScentMarked && Inventory->RemoveItem(FName("ITM_Ash"), 1))
+		{
+			RuleManager->ClearScentMark();
+			return true;
+		}
+		return false;
+	case 7: // Bùa cổ: Dán niêm phong cửa đang nhìn 25 giây
+		if (AOanKhienDoorActor* Door = Cast<AOanKhienDoorActor>(TraceInteractable(250.0f)))
+		{
+			return Door->TryApplyTalismanSeal(this);
+		}
+		return false;
+	default:
+		return false;
 	}
 }

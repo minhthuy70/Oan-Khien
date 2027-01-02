@@ -36,6 +36,8 @@
 
 ## CHƯƠNG 2: ĐƯỜNG ĐẤT ĐỎ & RẪY CAO SU — "NHỮNG KẺ CAN NGĂN" (~35 PHÚT)
 
+![Concept Art Đường đất đỏ và Rẫy cao su ban đêm Chương 2](assets_concept/concept_06_ray_cao_su_ban_dem.jpg)
+
 ### 1. Không gian & Nhịp độ
 - **Khu vực:** Đường đất đỏ lầy lội sau mưa → Nhà cha mẹ ruột của Quốc Thành (bỏ trống) → Hàng cao su tối mịt → Chòi rẫy của thầy cúng **Lão Tư Bùa** → Cổng đá dẫn vào Miếu Thần Rắn.
 - **Nhiệm vụ chính:** Tìm **3 mảnh ấn / chìa khóa cổng miếu** và ghép nối sự thật về nguyên nhân cơn điên của Quốc Thành.

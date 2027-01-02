@@ -116,6 +116,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "OanKhien|Movement")
 	void SetSprinting(bool bWantSprint);
 
+	/** Sử dụng phím tắt 1..7 từ GDD_05 (1: Đèn, 2: UV, 3: EVP, 4: Nhang, 5: Muối, 6: Tro xóa dấu mùi, 7: Bùa dán cửa) */
+	UFUNCTION(BlueprintCallable, Category = "OanKhien|Items")
+	bool UseQuickSlot(int32 SlotIndex);
+
 	UFUNCTION(BlueprintPure, Category = "OanKhien|Light")
 	bool IsFlashlightOn() const { return LightMode == ELightToolMode::Flashlight || LightMode == ELightToolMode::UVMode; }
 
@@ -124,6 +128,10 @@ protected:
 	virtual void Tick(float DeltaTime) override;
 
 private:
+	float HeadbobPhase = 0.0f;
+	FVector BaseCameraRelativeLoc = FVector(0.0f, 0.0f, 64.0f);
+	void UpdateProceduralHeadbob(float DeltaTime);
+
 	UFUNCTION()
 	void HandleCurseChanged(float NewCursePercent, float Delta);
 };

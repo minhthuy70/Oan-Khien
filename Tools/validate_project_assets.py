@@ -94,7 +94,7 @@ def main():
     validate_csv("UE_Imports/Data/DT_Clues.csv", 15)
     validate_csv("UE_Imports/Data/DT_Rules.csv", 8)
     validate_csv("UE_Imports/Data/DT_Dialogues_Subtitles.csv", 14)
-    validate_wavs("UE_Imports/Audio_WAV", 28)
+    validate_wavs("UE_Imports/Audio_WAV", 31)
     validate_cpp_uht()
 
     tex_count = len([f for f in os.listdir(os.path.join(ROOT, "UE_Imports/Textures_2D")) if f.endswith(".png")])

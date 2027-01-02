@@ -6,6 +6,7 @@
 #include "RuleManagerComponent.h"
 #include "EvidenceBoardComponent.h"
 #include "OanKhienDoorActor.h"
+#include "OanKhienCombinationLockActor.h"
 #include "EngineUtils.h"
 
 AOanKhienGameMode::AOanKhienGameMode()
@@ -61,6 +62,16 @@ bool AOanKhienGameMode::LoadGameProgress(AActor* PlayerActor)
 			if (Door->DoorSaveID != NAME_None && Player->UnlockedDoorIDs.Contains(Door->DoorSaveID))
 			{
 				Door->RestoreUnlockedState();
+			}
+		}
+	}
+	for (TActorIterator<AOanKhienCombinationLockActor> It(GetWorld()); It; ++It)
+	{
+		if (AOanKhienCombinationLockActor* Lock = *It)
+		{
+			if (Lock->LockSaveID != NAME_None && Player->UnlockedDoorIDs.Contains(Lock->LockSaveID))
+			{
+				Lock->RestoreSolvedState();
 			}
 		}
 	}

@@ -182,6 +182,56 @@ def configure_looping_audio():
                 EDITOR_ASSET_LIB.save_loaded_asset(sw)
 
 
+def create_wet_trail_decal():
+    """Tao Decal Vet truon uot bong (Roughness = 0.14) cho hanh lang nha & Mieu."""
+    mat_path = "/Game/OanKhien/Materials/M_Decal_VetTruon"
+    mat = EDITOR_ASSET_LIB.load_asset(mat_path) if EDITOR_ASSET_LIB.does_asset_exist(mat_path) else ASSET_TOOLS.create_asset("M_Decal_VetTruon", "/Game/OanKhien/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    tex = EDITOR_ASSET_LIB.load_asset("/Game/OanKhien/Textures/T_Decal_VetTruon_Albedo")
+    if not (mat and tex):
+        return
+    mat.set_editor_property("material_domain", unreal.MaterialDomain.MD_DEFERRED_DECAL)
+    mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    MAT_LIB.delete_all_material_expressions(mat)
+    nt = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -420, -60)
+    nt.texture = tex
+    nrough = MAT_LIB.create_material_expression(mat, unreal.MaterialExpressionConstant, -240, 140)
+    nrough.set_editor_property("r", 0.14)
+    MAT_LIB.connect_material_property(nt, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    MAT_LIB.connect_material_property(nt, "A", unreal.MaterialProperty.MP_OPACITY)
+    MAT_LIB.connect_material_property(nrough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    MAT_LIB.recompile_material(mat)
+    EDITOR_ASSET_LIB.save_loaded_asset(mat)
+
+
+def create_audio_presets():
+    """Tao Sound Attenuation SA_Entity_3D (co Occlusion xuyen tuong) va 3 ReverbEffect cho 3 khu vuc."""
+    sa_path = "/Game/OanKhien/Audio/SA_Entity_3D"
+    sa = EDITOR_ASSET_LIB.load_asset(sa_path) if EDITOR_ASSET_LIB.does_asset_exist(sa_path) else ASSET_TOOLS.create_asset("SA_Entity_3D", "/Game/OanKhien/Audio", unreal.SoundAttenuation, unreal.SoundAttenuationFactory())
+    if sa:
+        att = sa.get_editor_property("attenuation")
+        att.set_editor_property("spatialize", True)
+        att.set_editor_property("attenuation_shape", unreal.AttenuationShape.SPHERE)
+        att.set_editor_property("attenuation_shape_extents", unreal.Vector(250.0, 0.0, 0.0))
+        att.set_editor_property("falloff_distance", 2200.0)
+        att.set_editor_property("enable_occlusion", True)
+        att.set_editor_property("occlusion_low_pass_filter_frequency", 750.0)
+        att.set_editor_property("occlusion_volume_attenuation", 0.35)
+        sa.set_editor_property("attenuation", att)
+        EDITOR_ASSET_LIB.save_loaded_asset(sa)
+
+    for rev_name, gain, decay in [
+        ("RE_IndoorHouse", 0.35, 0.7),
+        ("RE_RubberGrove", 0.15, 1.6),
+        ("RE_SnakeShrine", 0.75, 2.6),
+    ]:
+        rp = f"/Game/OanKhien/Audio/{rev_name}"
+        rev = EDITOR_ASSET_LIB.load_asset(rp) if EDITOR_ASSET_LIB.does_asset_exist(rp) else ASSET_TOOLS.create_asset(rev_name, "/Game/OanKhien/Audio", unreal.ReverbEffect, unreal.ReverbEffectFactory())
+        if rev:
+            rev.set_editor_property("gain", gain)
+            rev.set_editor_property("decay_time", decay)
+            EDITOR_ASSET_LIB.save_loaded_asset(rev)
+
+
 def main():
     ensure_dirs()
     import_folder(os.path.join(PROJECT_ROOT, "Textures_2D"), "/Game/OanKhien/Textures", (".png", ".jpg"))
@@ -205,9 +255,11 @@ def main():
         create_pbr_material(mat_name, prefix, pms.get(pm_key))
 
     create_snake_eye_emissive()
+    create_wet_trail_decal()
     create_uv_decal_material("M_Decal_VachPhan_UV", "/Game/OanKhien/Textures/T_Decal_VachPhan_UV", mpc)
     create_uv_decal_material("M_Decal_BuaThauDo_UV", "/Game/OanKhien/Textures/T_BuaChuDo_UV_C04", mpc)
-    unreal.log("=== HOAN TAT TOAN BO IMPORT + PBR MATERIALS + PHYSICAL MATERIALS + UV DECALS + MPC ===")
+    create_audio_presets()
+    unreal.log("=== HOAN TAT TOAN BO IMPORT + PBR MATERIALS + PHYSICAL MATERIALS + UV DECALS + AUDIO PRESETS + MPC ===")
 
 
 if __name__ == "__main__":
